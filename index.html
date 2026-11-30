@@ -366,10 +366,11 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
 .odstevanje b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1}
 .odstevanje span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 @media (min-width:900px){.zacetna{grid-template-columns:1.5fr auto auto;padding:36px 40px}}
-</style>
+.popust-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:9px 16px;background:linear-gradient(90deg,#3a4ee6,#5b6eff);color:#fff;text-decoration:none;font-size:14px;text-align:center}.popust-bar>span{opacity:.85;font-variant-numeric:tabular-nums}.popust-bar u{text-underline-offset:3px}.pp-nova{display:none}html.popust-on .pp-nova{display:inline}html.popust-on .pp-stara{text-decoration:line-through;opacity:.45;font-size:.55em;margin-right:10px}</style>
 <script>document.documentElement.classList.add('js')</script>
-</head>
+<script>(function(){if(Date.now()<new Date('2026-12-10T23:59:59+01:00').getTime())document.documentElement.classList.add('popust-on')})();</script></head>
 <body>
+<a class="popust-bar" href="#cenik" data-do="2026-12-10T23:59:59+01:00"><b>−30 % na vse spletne strani in aplikacije</b><span>za prvih 5 strank · še <span data-d>--</span> dni <span data-h>--</span>:<span data-m>--</span>:<span data-s>--</span></span><u>Poglej ponudbo →</u></a>
 
 <a class="sa-anketa-bar" href="anketa.html?utm_source=landing&amp;utm_medium=bar&amp;utm_campaign=anketa"><span>Brezplačen predogled vaše strani v 3 dneh</span><b>Izpolni 2-minutno anketo →</b></a>
 
@@ -666,9 +667,9 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
     </div>
     <div class="zacetna rv" data-do="2026-12-10T23:59:59+01:00">
       <div>
-        <div class="lab">Ponudba za prvih 5 strank</div>
-        <h3>Spletna stran za <em>490 €</em> namesto 690 €</h3>
-        <p>Večja stran do 6 podstrani z rezervacijo ali galerijo za 690 € namesto 890 €. Prvo leto vzdrževanja brezplačno, plačilo šele ob predaji. V zameno vas prosim za kratko mnenje in dovoljenje, da vašo stran pokažem kot primer.</p>
+        <div class="lab">−30 % za prvih 5 strank</div>
+        <h3>Vse spletne strani in aplikacije <em>−30 %</em></h3>
+        <p>Spletna stran od 483 € namesto 690 €, aplikacija od 980 € namesto 1.400 €, avtomatizacije od 203 €. Prvo leto vzdrževanja brezplačno, plačilo šele ob predaji. V zameno vas prosim za kratko mnenje in dovoljenje, da vašo stran pokažem kot primer.</p>
         <div class="mesta"><b>Prosta mesta: 5 od 5</b> · velja do 10. 12. 2026</div>
       </div>
       <div class="odstevanje" aria-label="Do konca ponudbe"><div><b data-d>--</b><span>dni</span></div><div><b data-h>--</b><span>ur</span></div><div><b data-m>--</b><span>min</span></div><div><b data-s>--</b><span>sek</span></div></div>
@@ -678,7 +679,7 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
       <div class="price hl rv">
         <span class="rib">Najprej brezplačen predogled</span>
         <div class="lab">Spletna stran</div>
-        <div class="amt"><small>od</small>690 €</div>
+        <div class="amt"><small>od</small><span class="pp-stara">690 €</span><span class="pp-nova">483 €</span></div>
         <p class="for">Predstavitvena stran za podjetje, gostilno, kmetijo, salon ali obrtnika.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dizajn po meri, do 5–6 podstrani</li>
@@ -690,7 +691,7 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
       </div>
       <div class="price rv">
         <div class="lab">Spletna aplikacija</div>
-        <div class="amt"><small>od</small>1.400 €</div>
+        <div class="amt"><small>od</small><span class="pp-stara">1.400 €</span><span class="pp-nova">980 €</span></div>
         <p class="for">Ko potrebujete več kot predstavitev: bazo strank, prijavo, logiko po meri.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Baza podatkov</li>
@@ -702,7 +703,7 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
       </div>
       <div class="price rv">
         <div class="lab">Kompleksna aplikacija</div>
-        <div class="amt"><small>od</small>3.400 €</div>
+        <div class="amt"><small>od</small><span class="pp-stara">3.400 €</span><span class="pp-nova">2.380 €</span></div>
         <p class="for">Resen produkt z več moduli, AI funkcijami in plačili.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Več modulov</li>
@@ -714,7 +715,7 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
       </div>
     </div>
     <div class="extras">
-      <div class="extra rv"><div><b>Avtomatizacije</b><br><span>potrditve, opomniki, naročila v tabeli, samodejni odgovori · paket do 3 za 490 €</span></div><span class="p">od 290 €</span></div>
+      <div class="extra rv"><div><b>Avtomatizacije</b><br><span>potrditve, opomniki, naročila v tabeli, samodejni odgovori · paket do 3 za 490 €</span></div><span class="p">od <span class="pp-stara">290 €</span><span class="pp-nova">203 €</span></span></div>
       <div class="extra rv"><div><b>Vzdrževanje</b><br><span>gostovanje, manjši popravki, podpora · prve 3 mesece brezplačno</span></div><span class="p">39–79 € / mes.</span></div>
     </div>
     <p class="pay rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Celoten znesek plačate šele ob predaji, ko stran deluje in ste zadovoljni.</p>
@@ -837,7 +838,7 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
 .sa-ck button.y{background:#c8763f;border-color:#c8763f;color:#1c1915}
 .sa-ck button:focus-visible{outline:2px solid #e8a874;outline-offset:2px}
 .sa-ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;opacity:.7;text-decoration:underline;cursor:pointer}
-</style>
+.popust-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:9px 16px;background:linear-gradient(90deg,#3a4ee6,#5b6eff);color:#fff;text-decoration:none;font-size:14px;text-align:center}.popust-bar>span{opacity:.85;font-variant-numeric:tabular-nums}.popust-bar u{text-underline-offset:3px}.pp-nova{display:none}html.popust-on .pp-nova{display:inline}html.popust-on .pp-stara{text-decoration:line-through;opacity:.45;font-size:.55em;margin-right:10px}</style>
 <script id="sa-analytics-js">
 (function(){
   var GA_ID='G-PLJ6814NSW';
