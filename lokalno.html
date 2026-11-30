@@ -305,14 +305,14 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section style="background:#fff"><div class="w">
   <div class="oz">Cena</div>
   <h2>Jasna cena, brez presenečenj</h2>
-  <div class="zac rev" data-do="2026-12-20T23:59:59+01:00">
+  <div class="zac rev" data-do="2026-12-10T23:59:59+01:00">
     <div>
-      <div class="oz">Ponudba za prve 3 stranke</div>
+      <div class="oz">Ponudba za prvih 5 strank</div>
       <h3>Spletna stran za 490 € namesto 690 €</h3>
       <p>Večja stran z rezervacijo ali galerijo za 690 € namesto 890 €. Prvo leto vzdrževanja brezplačno, plačate šele ob predaji. V zameno vas prosim za kratko mnenje in dovoljenje, da vašo stran pokažem kot primer.</p>
-      <div class="mesta"><b>Prosta mesta: 3 od 3</b> · velja do 20. 12. 2026</div>
+      <div class="mesta"><b>Prosta mesta: 5 od 5</b> · velja do 10. 12. 2026</div>
     </div>
-    <div class="odstevanje" aria-label="Do konca ponudbe"><div><b data-d>--</b><span>dni</span></div><div><b data-h>--</b><span>ur</span></div><div><b data-m>--</b><span>min</span></div></div>
+    <div class="odstevanje" aria-label="Do konca ponudbe"><div><b data-d>--</b><span>dni</span></div><div><b data-h>--</b><span>ur</span></div><div><b data-m>--</b><span>min</span></div><div><b data-s>--</b><span>sek</span></div></div>
     <a class="btn bp" href="#predogled">Želim predogled</a>
   </div>
   <div class="cena">
@@ -461,6 +461,6 @@ f2.addEventListener('load',()=>{try{const d=f2.contentDocument;d.querySelectorAl
 })();
 </script>
 
-<script>(function(){document.querySelectorAll('[data-do]').forEach(function(el){var end=new Date(el.getAttribute('data-do')).getTime();function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){el.style.display='none';return}var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);var q=function(k,v){var n=el.querySelector('[data-'+k+']');if(n)n.textContent=String(v).padStart(2,'0')};q('d',d);q('h',h);q('m',m)}t();setInterval(t,30000)})})();</script>
+<script>(function(){document.querySelectorAll('[data-do]').forEach(function(el){var end=new Date(el.getAttribute('data-do')).getTime();function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){el.style.display='none';return}var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;var q=function(k,v){var n=el.querySelector('[data-'+k+']');if(n)n.textContent=String(v).padStart(2,'0')};q('d',d);q('h',h);q('m',m);q('s',sec)}t();setInterval(t,1000)})})();</script>
 </body>
 </html>
