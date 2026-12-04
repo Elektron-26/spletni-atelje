@@ -1,0 +1,19 @@
+name: kopija-janez
+on:
+  push:
+    paths: ['.github/workflows/kopija-janez.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone --depth 1 https://github.com/Elektron-26/predogled-prjanezovih.git /tmp/src
+          rm -rf janez && mkdir -p janez
+          rsync -a --exclude .git --exclude .github /tmp/src/ janez/
+          ls -la janez
+          git config user.name github-actions; git config user.email actions@github.com
+          git add janez; git commit -m "Predogled Pr Janezovih na spletniatelje.si/janez" && git push
