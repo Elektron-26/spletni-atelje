@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pr' Janezovih · kmetija · zabojček do vrat</title>
+<meta name="description" content="Jabolka, hruške, krompir in zelenjava s kmetije Pr' Janezovih. Sestavite zabojček, pripeljemo ga do vaših vrat.">
+<link rel="icon" href="img/favicon.png">
+<meta name="theme-color" content="#f5efe3">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Pr' Janezovih · zabojček s kmetije do vrat">
+<meta property="og:description" content="Jabolka, hruške in krompir z domače kmetije. Sestavite zabojček, pripeljemo ga do vaših vrat.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/iserif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/iserif.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";src:url(fonts/iserif-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";src:url(fonts/iserif-i.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";src:url(fonts/iserif-i-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";src:url(fonts/isans.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";src:url(fonts/isans-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --paper:#f5efe3; --paper-2:#ece3d2; --card:#fbf8f1;
+  --ink:#3a231d; --ink-2:#6b5248; --ink-3:#9a857a;
+  --line:#dccfba; --rosemary:#5f7340; --rosemary-2:#e3e6cf; --apple:#b2352a;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  --s5:clamp(3.2rem,1.4rem + 7.4vw,8.4rem); --s4:clamp(2.4rem,1.5rem + 3.8vw,4.6rem); --s3:clamp(1.8rem,1.3rem + 2vw,2.9rem);
+  --ease:cubic-bezier(.16,1,.3,1); --gut:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 clamp(1rem,.96rem + .2vw,1.1rem)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:.98}
+em{font-style:italic}
+.lbl{font-size:.78rem;font-weight:600;color:var(--rosemary);letter-spacing:.02em}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:2rem;height:72px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand img{width:46px;height:46px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.45rem;letter-spacing:-.01em}
+.nav ul{display:flex;gap:1.8rem;list-style:none;margin-left:auto;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--ink-2);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:.98rem;padding:.95rem 1.35rem;border-radius:4px;border:0;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:#24140f;transform:translateY(-2px)}
+.btn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn.sm{padding:.65rem 1rem;font-size:.9rem}
+.crate-pill{position:relative}
+.crate-pill i{font-style:normal;display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;border-radius:9999px;background:var(--apple);color:#fff;font-size:.72rem;font-weight:600;padding:0 .3rem}
+
+/* hero: besedilo na fotografiji */
+.hero{position:relative;min-height:min(90vh,880px);display:flex;align-items:flex-end;overflow:hidden;color:#fff8ea;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero .bg img{width:100%;height:112%;object-fit:cover;object-position:50% 62%}
+.hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,18,12,.82) 0%,rgba(30,18,12,.6) 34%,rgba(30,18,12,.12) 62%,rgba(30,18,12,0) 80%),linear-gradient(0deg,rgba(30,18,12,.55) 0%,rgba(30,18,12,0) 40%)}
+.hero .inner{width:100%;padding-top:clamp(5rem,12vh,9rem);padding-bottom:clamp(3rem,7vh,5.5rem)}
+.hero .lbl{color:#cbd5a0}
+.hero h1{font-size:clamp(3.1rem,1rem + 5.3vw,5.9rem);margin:1.1rem 0 1.4rem;color:#fff8ea;text-shadow:0 2px 30px rgba(20,10,5,.35)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;white-space:nowrap}
+.hero h1 .ln>span{display:block}
+.hero p.lead{font-size:clamp(1.08rem,1rem + .35vw,1.25rem);color:#eee2cc;max-width:32ch;line-height:1.55}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:2.1rem}
+.hero .btn{background:var(--paper);color:var(--ink)}
+.hero .btn:hover{background:#fff}
+.tlink{font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink-3);padding-bottom:2px;transition:border-color .2s}
+.tlink:hover{border-color:var(--ink)}
+.hero .tlink{color:#fff8ea;border-color:rgba(255,248,234,.5)}
+.hero .tlink:hover{border-color:#fff8ea}
+.facts{display:flex;gap:2.2rem;margin-top:2.6rem;padding-top:1.3rem;border-top:1px solid rgba(255,248,234,.25);font-size:.9rem;color:#ddd0b8;max-width:560px}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;color:#fff8ea;line-height:1.1}
+.seal{position:absolute;right:max(var(--gut),calc((100vw - 1320px) / 2 + var(--gut)));bottom:clamp(2.5rem,7vh,5rem);width:clamp(118px,12vw,160px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 20px 50px -16px rgba(20,10,5,.55)}
+.seal img{width:100%;height:100%}
+
+/* products */
+.shop{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(4rem,8vw,7.5rem) 0}
+.shop-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,5vw,5.5rem);align-items:start}
+.shop-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2.4rem}
+.shop h2{font-size:var(--s4)}
+.shop-head p{max-width:30ch;color:var(--ink-2);font-size:.98rem}
+.rows{list-style:none;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:2.4rem 96px minmax(0,1fr) auto auto;align-items:center;gap:1.2rem;padding:1.35rem 0;border-bottom:1px solid var(--line);transition:background .3s}
+.row .pic{width:96px;height:74px;transition:transform .5s var(--ease)}
+.row .pic img{width:100%;height:100%;object-fit:contain}
+.row .pic.none{visibility:hidden}
+.row:hover .pic{transform:rotate(-4deg) scale(1.06)}
+.row.on .pic{transform:scale(1.1)}
+.rows.nopics .row{grid-template-columns:2.4rem minmax(0,1fr) auto auto}
+.rows.nopics .pic{display:none}
+.row .no{font-family:var(--serif);font-style:italic;color:var(--ink-3);font-size:1.1rem}
+.row h3{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);line-height:1.05}
+.row small{display:block;color:var(--ink-2);font-size:.9rem;margin-top:.25rem}
+.row .price{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:.95rem;text-align:right;white-space:nowrap}
+.row .price b{color:var(--ink);font-weight:600;font-size:1.05rem}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.step button{width:2.5rem;height:2.5rem;border:0;background:none;font:500 1.2rem/1 var(--sans);color:var(--ink);cursor:pointer;transition:background .2s}
+.step button:hover{background:var(--paper-2)}
+.step output{min-width:3.6rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:500;font-size:.95rem}
+.row.on{background:linear-gradient(90deg,transparent,var(--rosemary-2) 30%,transparent)}
+.row.on .no{color:var(--rosemary)}
+
+.crate{position:sticky;top:96px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1.6rem}
+.crate .art{width:86%;margin:.2rem auto 1rem;transform-origin:50% 90%}
+.crate .art.hop{animation:hop .5s var(--ease)}
+@keyframes hop{35%{transform:translateY(-8px) rotate(-2deg)}70%{transform:translateY(1px)}}
+.crate h3{font-size:1.9rem;margin-bottom:.2rem}
+.crate .empty{color:var(--ink-2);font-size:.95rem}
+.crate ul{list-style:none;margin:1rem 0;font-size:.95rem}
+.crate li{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+.crate .tot{display:flex;justify-content:space-between;align-items:baseline;margin:1rem 0 1.3rem}
+.crate .tot b{font-family:var(--serif);font-weight:400;font-size:2.2rem;font-variant-numeric:tabular-nums}
+.crate .btn{width:100%;justify-content:center}
+.crate .note{font-size:.82rem;color:var(--ink-3);margin-top:.9rem;text-align:center}
+.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* orchard */
+.orchard{position:relative;height:clamp(460px,88vh,860px);overflow:hidden;color:#fff8ea}
+.orchard img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;object-position:50% 40%}
+.orchard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,10,0) 35%,rgba(30,20,10,.55))}
+.orchard .wrap{position:relative;z-index:1;height:100%;display:flex;align-items:flex-end;padding-bottom:clamp(2.5rem,6vw,5rem)}
+.orchard h2{font-size:var(--s4);max-width:14ch}
+.orchard p{max-width:34ch;margin-top:1rem;color:#efe4cf}
+
+/* how */
+.how{padding:clamp(4.5rem,9vw,8rem) 0}
+.how-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6.5rem);align-items:center}
+.how-media{overflow:hidden;border-radius:2px;aspect-ratio:4/4.9}
+.how-media img{width:100%;height:100%;object-fit:cover}
+.how h2{font-size:var(--s4);margin:1rem 0 2.6rem;max-width:12ch}
+.steps{list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:4.2rem 1fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:3rem;line-height:.85;color:var(--rosemary)}
+.steps h3{font-family:var(--sans);font-weight:600;font-size:1.1rem;letter-spacing:0;line-height:1.3;margin-bottom:.3rem}
+.steps p{color:var(--ink-2)}
+
+/* order */
+.order{background:var(--ink);color:var(--paper);padding:clamp(4.5rem,9vw,8rem) 0}
+.order-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem)}
+.order h2{font-size:var(--s4);max-width:11ch}
+.order .lbl{color:#b8c48f}
+.order p.sub{color:#cdbfae;margin-top:1.3rem;max-width:34ch}
+.order .phone{display:inline-block;margin-top:2.4rem;font-family:var(--serif);font-size:clamp(2rem,1.5rem + 2vw,3rem);text-decoration:none;border-bottom:1px solid #6b5248}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.2rem}
+.f{display:flex;flex-direction:column;gap:.45rem}
+.f.full{grid-column:1/-1}
+.f label{font-size:.85rem;color:#cdbfae}
+.f input,.f select,.f textarea{font:inherit;color:var(--paper);background:transparent;border:0;border-bottom:1px solid #6b5248;padding:.6rem 0;border-radius:0;outline:none;transition:border-color .25s}
+.f select option{color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--paper)}
+.f textarea{min-height:5.2rem;resize:vertical}
+.sumbox{grid-column:1/-1;background:rgba(245,239,227,.06);border:1px solid #5a4239;border-radius:4px;padding:1rem 1.1rem;font-size:.95rem;color:#e6dacb}
+.sumbox b{color:var(--paper)}
+form .btn{background:var(--paper);color:var(--ink);justify-self:start;margin-top:.6rem}
+form .btn:hover{background:#fff}
+
+footer{padding:3.5rem 0 6rem;font-size:.92rem;color:var(--ink-2)}
+.foot{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+.foot img{width:92px}
+
+.pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--paper);font-size:.78rem;padding:.5rem .9rem;border-radius:4px;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.pv a{color:#d9c9a8}
+
+/* reveal initial states (only with JS) */
+.js .rv{opacity:0;transform:translateY(28px)}
+
+@media (max-width:960px){
+  .hero h1 .ln{white-space:normal}
+  .hero{min-height:calc(100svh - 72px)}
+  .hero .shade{background:linear-gradient(180deg,rgba(30,18,12,0) 0%,rgba(30,18,12,.15) 30%,rgba(30,18,12,.75) 52%,rgba(30,18,12,.95) 66%)}
+  .hero .inner{padding-top:21rem;padding-bottom:2.6rem}
+  .hero .bg{bottom:40%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+  .hero .bg img{height:100%}
+  .hero{background:#1e120c}
+  .seal{top:18px;bottom:auto;width:96px}
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .shop-grid,.how-grid,.order-grid{grid-template-columns:1fr}
+  .crate{position:static}
+  .crate .art{max-width:240px;margin:0 auto}
+  .shop-head{flex-direction:column;align-items:flex-start;gap:1rem}
+  .how-media{aspect-ratio:4/3.4}
+}
+@media (max-width:560px){
+  .brand b{font-size:1.2rem}
+  .brand img{width:40px;height:40px}
+  .facts{gap:1.4rem;margin-top:2rem}
+  .hero .hero-cta{gap:1rem 1.4rem}
+  .facts b{font-size:1.55rem}
+  .row,.rows.nopics .row{grid-template-columns:64px minmax(0,1fr) auto;gap:.3rem .9rem;padding:1.1rem 0}
+  .rows.nopics .row{grid-template-columns:minmax(0,1fr) auto}
+  .row .no{display:none}
+  .row .pic{width:64px;height:54px;grid-row:1/3}
+  .row .price{grid-column:2;grid-row:2;text-align:left}
+  .row .step{grid-column:3;grid-row:1/3}
+  .rows.nopics .row .price{grid-column:1}
+  .rows.nopics .row .step{grid-column:2}
+  form{grid-template-columns:1fr}
+  .pv{font-size:.72rem;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/logo.webp" alt="Pr' Janezovih kmetija"><b>Pr' Janezovih</b></a>
+    <ul>
+      <li><a href="#pridelki">Pridelki</a></li>
+      <li><a href="#kako">Kako poteka</a></li>
+      <li><a href="#narocilo">Naročilo</a></li>
+    </ul>
+    <a class="btn sm crate-pill" href="#pridelki">Zabojček <i id="badge">0</i></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="bg"><img id="heroImg" src="img/hero.webp" alt="Lesen zabojček z jabolki, hruškami in krompirjem na mizi pred kmečko hišo"></div>
+  <div class="shade"></div>
+  <div class="wrap inner">
+      <span class="lbl rv">Domača kmetija · dostava do vrat</span>
+      <h1><span class="ln"><span>Zabojček s kmetije,</span></span><span class="ln"><span><em>pripeljan do vrat.</em></span></span></h1>
+      <p class="lead rv">Jabolka, hruške in krompir z naše kmetije. Izberete, koliko česa želite, mi pa zabojček pripeljemo k vam domov.</p>
+      <div class="hero-cta rv">
+        <a class="btn" href="#pridelki">Sestavi zabojček <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="tlink" href="#kako">Kako poteka dostava</a>
+      </div>
+      <div class="facts rv">
+        <div><b>3 min</b>za naročilo</div>
+        <div><b>0 €</b>plačilo vnaprej</div>
+        <div><b>Domače</b>brez vmesnih trgovin</div>
+      </div>
+  </div>
+  <div class="seal" id="seal"><img src="img/logo.webp" alt=""></div>
+</section>
+
+<section class="shop" id="pridelki">
+  <div class="wrap shop-grid">
+    <div>
+      <div class="shop-head">
+        <div><span class="lbl">Ta teden na voljo</span><h2 style="margin-top:.8rem">Kaj damo<br>v zabojček?</h2></div>
+        <p>Dodajte po kilogramih. Vsebino zabojčka vidite sproti, potrdimo jo po telefonu.</p>
+      </div>
+      <ul class="rows" id="rows"></ul>
+    </div>
+    <aside class="crate" aria-live="polite">
+      <img class="art" id="crateArt" src="img/zabojcek.webp" alt="Lesen zabojček z jabolki, hruškami in krompirjem">
+      <h3>Vaš zabojček</h3>
+      <p class="empty" id="empty">Še prazen. Dodajte pridelke na levi.</p>
+      <ul id="list"></ul>
+      <div class="tot"><span>Skupaj, okvirno</span><b id="total">0,00 €</b></div>
+      <a class="btn" href="#narocilo">Nadaljuj na naročilo</a>
+      <p class="note">Plačate ob prevzemu, z gotovino ali kartico.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="orchard" aria-label="Sadovnjak">
+  <img id="orchImg" src="img/sadovnjak.webp" alt="Jesenski sadovnjak z jabolki v travi in lesenimi zaboji">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">Iz našega sadovnjaka naravnost k vam.</h2>
+      <p class="rv">Brez skladišč in vmesnih trgovin. Kar oberemo, pripeljemo v zabojčku.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="kako">
+  <div class="wrap how-grid">
+    <div class="how-media rv"><img src="img/dostava.webp" alt="Zabojček zelenjave in jabolk na pragu hiše"></div>
+    <div>
+      <span class="lbl">Kako poteka</span>
+      <h2>Trije koraki do polne kleti.</h2>
+      <ol class="steps">
+        <li class="rv"><div><h3>Sestavite zabojček</h3><p>Na strani izberete pridelke in količino. Ne potrebujete računa ne gesla.</p></div></li>
+        <li class="rv"><div><h3>Pokličemo vas</h3><p>Potrdimo vsebino in se dogovorimo za dan dostave, ki vam ustreza.</p></div></li>
+        <li class="rv"><div><h3>Pripeljemo do vrat</h3><p>Zabojček dostavimo na dom. Plačate šele ob prevzemu.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="narocilo">
+  <div class="wrap order-grid">
+    <div>
+      <span class="lbl">Naročilo</span>
+      <h2 style="margin-top:1rem">Kam naj pripeljemo?</h2>
+      <p class="sub">Pustite podatke in vas pokličemo v enem dnevu. Raje kličete sami? Tudi prav.</p>
+      <a class="phone" href="tel:+386000000000">0XX XXX XXX</a>
+    </div>
+    <form id="form">
+      <div class="sumbox" id="sum">Zabojček je še prazen. <a href="#pridelki" style="color:#fff">Dodajte pridelke</a>.</div>
+      <div class="f"><label for="n">Ime in priimek</label><input id="n" required autocomplete="name"></div>
+      <div class="f"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"></div>
+      <div class="f full"><label for="a">Naslov za dostavo</label><input id="a" required autocomplete="street-address"></div>
+      <div class="f"><label for="k">Kraj</label><input id="k" required autocomplete="address-level2"></div>
+      <div class="f"><label for="d">Želeni dan</label><select id="d"><option>Kadarkoli</option><option>Med tednom</option><option>Sobota</option></select></div>
+      <div class="f full"><label for="o">Opomba</label><textarea id="o" placeholder="npr. pustite na pragu, pozvonite dvakrat"></textarea></div>
+      <button class="btn" type="submit">Pošlji naročilo <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="img/logo.webp" alt="Pr' Janezovih kmetija">
+    <div>Kmetija Pr' Janezovih · dostava domačih pridelkov<br>Naslov in telefon dopolnimo</div>
+    <a class="tlink" href="#top">Na vrh</a>
+  </div>
+</footer>
+
+<div class="pv">Predogled · pripravil <a href="https://spletniatelje.si">Spletni Atelje</a> · cene in kontakt so primer</div>
+
+<script>
+const P=[
+ {id:'jab',slika:'jabolka',ime:'Jabolka',opis:'idared, zlati delišes, jonagold',cena:1.5},
+ {id:'hru',slika:'hruske',ime:'Hruške',opis:'viljamovka in konferans',cena:2.2},
+ {id:'kro',slika:'krompir',ime:'Krompir',opis:'rumeni, za vse vrste kuhe',cena:.9},
+ {id:'ceb',slika:'cebula',ime:'Čebula',opis:'rumena, s kmetije',cena:1.2},
+ {id:'kor',slika:'korenje',ime:'Korenje',opis:'sladko, pozno jesensko',cena:1.3}
+];
+function chkPics(){const r=document.getElementById('rows');if(r&&r.querySelectorAll('.pic.none').length===r.querySelectorAll('.pic').length)r.classList.add('nopics')}
+const Q={}; const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const rows=document.getElementById('rows');
+rows.innerHTML=P.map((p,i)=>`<li class="row rv" data-id="${p.id}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="pic"><img src="img/${p.slika}.webp" alt="" onerror="this.parentNode.classList.add('none');chkPics()"></span><div><h3>${p.ime}</h3><small>${p.opis}</small></div><span class="price"><b>${eur(p.cena)}</b> / kg</span><div class="step"><button type="button" data-d="-1" aria-label="Manj ${p.ime}">−</button><output>0 kg</output><button type="button" data-d="1" aria-label="Več ${p.ime}">+</button></div></li>`).join('');
+rows.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.row');const id=r.dataset.id;const step=+b.dataset.d*(id==='kro'?5:2);Q[id]=Math.max(0,(Q[id]||0)+step);r.querySelector('output').textContent=Q[id]+' kg';r.classList.toggle('on',Q[id]>0);render()});
+function render(){
+ const items=P.filter(p=>Q[p.id]>0);const tot=items.reduce((s,p)=>s+p.cena*Q[p.id],0);const kg=items.reduce((s,p)=>s+Q[p.id],0);
+ document.getElementById('list').innerHTML=items.map(p=>`<li><span>${p.ime} · ${Q[p.id]} kg</span><span>${eur(p.cena*Q[p.id])}</span></li>`).join('');
+ document.getElementById('empty').style.display=items.length?'none':'';
+ const t=document.getElementById('total');t.textContent=eur(tot);
+ const bd=document.getElementById('badge');bd.textContent=kg;bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump');const ca=document.getElementById('crateArt');ca.classList.remove('hop');void ca.offsetWidth;ca.classList.add('hop');
+ document.getElementById('sum').innerHTML=items.length?`<b>V zabojčku:</b> ${items.map(p=>p.ime.toLowerCase()+' '+Q[p.id]+' kg').join(', ')} · okvirno <b>${eur(tot)}</b>`:'Zabojček je še prazen. <a href="#pridelki" style="color:#fff">Dodajte pridelke</a>.';
+}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const items=P.filter(p=>Q[p.id]>0).map(p=>`${p.ime}: ${Q[p.id]} kg`).join('\n')||'(prazen zabojček)';const body=`Ime: ${v('n')}\nTelefon: ${v('t')}\nNaslov: ${v('a')}, ${v('k')}\nDan: ${v('d')}\n\nZabojček:\n${items}\n\nOpomba: ${v('o')}`;location.href='mailto:info@primer.si?subject='+encodeURIComponent('Naročilo zabojčka')+'&body='+encodeURIComponent(body)});
+const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>8),{passive:true});
+</script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+ if(!window.gsap){document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ gsap.registerPlugin(ScrollTrigger);
+ const E='expo.out';
+ const tl=gsap.timeline({defaults:{ease:E}});
+ tl.from('.hero h1 .ln>span',{yPercent:110,duration:1.2,stagger:.09})
+   .from('#heroImg',{scale:1.15,duration:2.2,ease:'power3.out'},0)
+   .to('.hero .rv',{opacity:1,y:0,duration:.9,stagger:.08},.35)
+   .from('#seal img',{scale:0,rotate:-90,duration:1,ease:'back.out(1.6)'},.9);
+ gsap.to('#seal',{rotate:-14,y:-30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('#heroImg',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ ScrollTrigger.batch('.shop .rv,.how .rv,.orchard .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:E,stagger:.08})});
+ gsap.fromTo('#orchImg',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.orchard',start:'top bottom',end:'bottom top',scrub:true}});
+})();
+</script>
+</body>
+</html>
