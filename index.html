@@ -368,7 +368,34 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
 .odstevanje b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1}
 .odstevanje span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 @media (min-width:900px){.zacetna{grid-template-columns:1.5fr auto auto;padding:36px 40px}}
-.popust-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:9px 16px;background:linear-gradient(90deg,#3a4ee6,#5b6eff);color:#fff;text-decoration:none;font-size:14px;text-align:center}.popust-bar>span{opacity:.85;font-variant-numeric:tabular-nums}.popust-bar u{text-underline-offset:3px}.pp-nova{display:none}html.popust-on .pp-nova{display:inline}html.popust-on .pp-stara{text-decoration:line-through;opacity:.45;font-size:.55em;margin-right:10px}</style>
+.popust-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:9px 16px;background:linear-gradient(90deg,#3a4ee6,#5b6eff);color:#fff;text-decoration:none;font-size:14px;text-align:center}.popust-bar>span{opacity:.85;font-variant-numeric:tabular-nums}.popust-bar u{text-underline-offset:3px}.pp-nova{display:none}html.popust-on .pp-nova{display:inline}html.popust-on .pp-stara{text-decoration:line-through;opacity:.45;font-size:.55em;margin-right:10px}
+.mn-wrap{max-width:860px}
+.mn-form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,4vw,36px);box-shadow:var(--shadow);display:grid;gap:18px;margin-top:8px}
+.mn-row{display:grid;gap:18px}
+@media (min-width:700px){.mn-row{grid-template-columns:1fr 1fr}}
+.mn-f{display:grid;gap:7px}
+.mn-f span,.mn-stars legend{font-size:14px;font-weight:550;color:var(--ink-2)}
+.mn-f i{font-style:normal;font-weight:400;color:var(--muted)}
+.mn-f input,.mn-f textarea{font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--line-2);border-radius:14px;background:var(--bg);color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+.mn-f input:focus,.mn-f textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px var(--accent-soft)}
+.mn-f textarea{resize:vertical;min-height:120px}
+.mn-stars{border:0;padding:0;margin:0}
+.mn-stars legend{margin-bottom:6px}
+.mn-stars .st{display:inline-flex;flex-direction:row-reverse;gap:4px}
+.mn-stars input{position:absolute;opacity:0;pointer-events:none}
+.mn-stars label{font-size:30px;line-height:1;color:var(--line-2);cursor:pointer;transition:color .15s,transform .25s var(--ease)}
+.mn-stars label:hover,.mn-stars label:hover~label,.mn-stars input:checked~label{color:#f0b429}
+.mn-stars label:hover{transform:scale(1.12)}
+.mn-stars input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.mn-ok{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);cursor:pointer}
+.mn-ok input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+.mn-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mn-form .btn{justify-self:start}
+.mn-form .btn[disabled]{opacity:.6;pointer-events:none}
+.mn-msg{font-size:15px;min-height:1.4em;margin:0}
+.mn-msg.ok{color:var(--sage-ink)}
+.mn-msg.err{color:var(--peach-ink)}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 <script>(function(){if(Date.now()<new Date('2026-12-10T23:59:59+01:00').getTime())document.documentElement.classList.add('popust-on')})();</script></head>
 <body>
@@ -765,6 +792,37 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
   </div>
 </div>
 
+<section id="mnenje" style="padding-top:0">
+  <div class="w mn-wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Ste sodelovali z mano?</div>
+      <h2 class="rv">Povejte, kako je bilo. <em>Vsako mnenje preberem.</em></h2>
+      <p class="rv">Dve, tri povedi so dovolj. Mnenje pride naravnost k meni, na strani pa ga objavim le, če to dovolite.</p>
+    </div>
+    <form class="mn-form rv" id="mn-form" novalidate>
+      <div class="mn-row">
+        <label class="mn-f"><span>Ime in priimek</span><input name="ime" required autocomplete="name" placeholder="npr. Nada Horvat"></label>
+        <label class="mn-f"><span>Podjetje ali kmetija <i>(neobvezno)</i></span><input name="podjetje" autocomplete="organization" placeholder="npr. Turistična kmetija Hari"></label>
+      </div>
+      <fieldset class="mn-stars" aria-label="Ocena">
+        <legend>Ocena sodelovanja</legend>
+        <div class="st">
+          <input type="radio" name="ocena" id="o5" value="5" checked><label for="o5" title="5 od 5">★</label>
+          <input type="radio" name="ocena" id="o4" value="4"><label for="o4" title="4 od 5">★</label>
+          <input type="radio" name="ocena" id="o3" value="3"><label for="o3" title="3 od 5">★</label>
+          <input type="radio" name="ocena" id="o2" value="2"><label for="o2" title="2 od 5">★</label>
+          <input type="radio" name="ocena" id="o1" value="1"><label for="o1" title="1 od 5">★</label>
+        </div>
+      </fieldset>
+      <label class="mn-f"><span>Vaše mnenje</span><textarea name="mnenje" required rows="4" placeholder="Kaj vam je bilo všeč, kaj je stran prinesla vašemu poslu ..."></textarea></label>
+      <label class="mn-ok"><input type="checkbox" name="objava" value="Da, dovoljujem objavo"><span>Dovolim, da mnenje z mojim imenom in podjetjem objavite na spletniatelje.si.</span></label>
+      <input type="text" name="_honey" class="mn-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary" type="submit">Pošlji mnenje</button>
+      <p class="mn-msg" id="mn-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section id="vprasanja" style="padding-top:0">
   <div class="w faq">
     <div class="sec-head">
@@ -807,6 +865,7 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
     </div>
     <div class="foot-links">
       <a href="mailto:david@aimailerstudio.si">david@aimailerstudio.si</a>
+      <a href="#mnenje">Pustite mnenje</a>
       <a href="lokalno.html">Za obrtnike, kmetije in gostilne</a>
       <a href="anketa.html?utm_source=landing&amp;utm_medium=footer&amp;utm_campaign=anketa">Brezplačen predogled</a>
     </div>
@@ -921,6 +980,18 @@ body .sa-ck button:focus-visible{outline-color:#aeb7ff}
 </script>
 
 <script>(function(){document.querySelectorAll('[data-do]').forEach(function(el){var end=new Date(el.getAttribute('data-do')).getTime();function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){el.style.display='none';return}var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;var q=function(k,v){var n=el.querySelector('[data-'+k+']');if(n)n.textContent=String(v).padStart(2,'0')};q('d',d);q('h',h);q('m',m);q('s',sec)}t();setInterval(t,1000)})})();</script>
+<script>
+(()=>{const f=document.getElementById('mn-form');if(!f)return;const m=document.getElementById('mn-msg');
+f.addEventListener('submit',async e=>{e.preventDefault();
+ if(!f.ime.value.trim()||!f.mnenje.value.trim()){m.className='mn-msg err';m.textContent='Prosim, vpišite ime in mnenje.';return}
+ if(f._honey.value)return;
+ const b=f.querySelector('button');b.disabled=true;m.className='mn-msg';m.textContent='Pošiljam ...';
+ const d={ime:f.ime.value,podjetje:f.podjetje.value,ocena:f.ocena.value+' / 5',mnenje:f.mnenje.value,objava:f.objava.checked?'DA, dovoljuje objavo':'NE, samo zame',_subject:'Novo mnenje stranke: '+f.ime.value,_template:'table',_captcha:'false'};
+ try{const r=await fetch('https://formsubmit.co/ajax/david@spletniatelje.si',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  if(!r.ok)throw 0;f.reset();m.className='mn-msg ok';m.textContent='Hvala! Vaše mnenje je prispelo. 🙏'}
+ catch(_){m.className='mn-msg err';m.innerHTML='Pošiljanje ni uspelo. Mnenje mi lahko pošljete na <a href="mailto:david@spletniatelje.si">david@spletniatelje.si</a>.'}
+ finally{b.disabled=false}});})();
+</script>
 </body>
 </html>
 
