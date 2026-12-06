@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pr' Janezovih · kmetija · zabojček do vrat</title>
-<meta name="description" content="Jabolka, hruške, krompir in zelenjava s kmetije Pr' Janezovih. Sestavite zabojček, pripeljemo ga do vaših vrat.">
+<title>Pr' Janezovih · tedenska gajbica domače zelenjave</title>
+<meta name="description" content="Domača zelenjava s kmetije Pr' Janezovih, pobrana na dan dostave. Tedenska gajbica po meri vaše družine ali enkratno naročilo. Dostava vsak dan, tudi do Ljubljane.">
 <link rel="icon" href="img/favicon.png">
 <meta name="theme-color" content="#f5efe3">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Pr' Janezovih · zabojček s kmetije do vrat">
-<meta property="og:description" content="Jabolka, hruške in krompir z domače kmetije. Sestavite zabojček, pripeljemo ga do vaših vrat.">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:title" content="Pr' Janezovih · zelenjava, pobrana na dan dostave">
+<meta property="og:description" content="Tedenska gajbica domače zelenjave, velika toliko, kolikor vas je doma. Dostava vsak dan, tudi do Ljubljane.">
+<meta property="og:image" content="img/dostava.jpg">
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/iserif.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -23,191 +23,239 @@
 
 :root{
   --paper:#f5efe3; --paper-2:#ece3d2; --card:#fbf8f1;
-  --ink:#3a231d; --ink-2:#6b5248; --ink-3:#9a857a;
-  --line:#dccfba; --rosemary:#5f7340; --rosemary-2:#e3e6cf; --apple:#b2352a;
+  --ink:#2f2219; --ink-2:#655246; --ink-3:#998677;
+  --line:#dccfba; --leaf:#4f6b32; --leaf-d:#2c3d1c; --leaf-2:#e2e7cc; --soil:#8a5a3b; --beet:#9b2f3c;
   --serif:"Instrument Serif",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
-  --s5:clamp(3.2rem,1.4rem + 7.4vw,8.4rem); --s4:clamp(2.4rem,1.5rem + 3.8vw,4.6rem); --s3:clamp(1.8rem,1.3rem + 2vw,2.9rem);
-  --ease:cubic-bezier(.16,1,.3,1); --gut:clamp(16px,4vw,56px);
+  --s4:clamp(2.4rem,1.5rem + 3.8vw,4.6rem);
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1); --gut:clamp(18px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 clamp(1rem,.96rem + .2vw,1.1rem)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:.98}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1}
 em{font-style:italic}
-.lbl{font-size:.78rem;font-weight:600;color:var(--rosemary);letter-spacing:.02em}
+.lbl{font-size:.82rem;font-weight:600;color:var(--leaf)}
 
 /* header */
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.scrolled{border-color:var(--line)}
 .nav{display:flex;align-items:center;gap:2rem;height:72px}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand img{width:46px;height:46px}
-.brand b{font-family:var(--serif);font-weight:400;font-size:1.45rem;letter-spacing:-.01em}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.45rem}
 .nav ul{display:flex;gap:1.8rem;list-style:none;margin-left:auto;font-size:.95rem}
-.nav ul a{text-decoration:none;color:var(--ink-2);transition:color .2s}
+.nav ul a{text-decoration:none;color:var(--ink-2)}
 .nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:.98rem;padding:.95rem 1.35rem;border-radius:4px;border:0;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
-.btn:hover{background:#24140f;transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--leaf-d);color:var(--paper);text-decoration:none;font-weight:500;font-size:.98rem;padding:.95rem 1.35rem;border-radius:6px;border:0;cursor:pointer;transition:background .25s,transform .35s var(--spring)}
+.btn:hover{background:#1f2c13;transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
 .btn svg{transition:transform .3s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
 .btn.sm{padding:.65rem 1rem;font-size:.9rem}
-.crate-pill{position:relative}
-.crate-pill i{font-style:normal;display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;border-radius:9999px;background:var(--apple);color:#fff;font-size:.72rem;font-weight:600;padding:0 .3rem}
-
-/* hero: besedilo na fotografiji */
-.hero{position:relative;min-height:min(90vh,880px);display:flex;align-items:flex-end;overflow:hidden;color:#fff8ea;isolation:isolate}
-.hero .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hero .bg img{width:100%;height:112%;object-fit:cover;object-position:50% 62%}
-.hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,18,12,.82) 0%,rgba(30,18,12,.6) 34%,rgba(30,18,12,.12) 62%,rgba(30,18,12,0) 80%),linear-gradient(0deg,rgba(30,18,12,.55) 0%,rgba(30,18,12,0) 40%)}
-.hero .inner{width:100%;padding-top:clamp(5rem,12vh,9rem);padding-bottom:clamp(3rem,7vh,5.5rem)}
-.hero .lbl{color:#cbd5a0}
-.hero h1{font-size:clamp(3.1rem,1rem + 5.3vw,5.9rem);margin:1.1rem 0 1.4rem;color:#fff8ea;text-shadow:0 2px 30px rgba(20,10,5,.35)}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;white-space:nowrap}
-.hero h1 .ln>span{display:block}
-.hero p.lead{font-size:clamp(1.08rem,1rem + .35vw,1.25rem);color:#eee2cc;max-width:32ch;line-height:1.55}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:2.1rem}
-.hero .btn{background:var(--paper);color:var(--ink)}
-.hero .btn:hover{background:#fff}
-.tlink{font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink-3);padding-bottom:2px;transition:border-color .2s}
+.tlink{font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink-3);padding-bottom:2px}
 .tlink:hover{border-color:var(--ink)}
-.hero .tlink{color:#fff8ea;border-color:rgba(255,248,234,.5)}
-.hero .tlink:hover{border-color:#fff8ea}
-.facts{display:flex;gap:2.2rem;margin-top:2.6rem;padding-top:1.3rem;border-top:1px solid rgba(255,248,234,.25);font-size:.9rem;color:#ddd0b8;max-width:560px}
-.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;color:#fff8ea;line-height:1.1}
-.seal{position:absolute;right:max(var(--gut),calc((100vw - 1320px) / 2 + var(--gut)));bottom:clamp(2.5rem,7vh,5rem);width:clamp(118px,12vw,160px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 20px 50px -16px rgba(20,10,5,.55)}
-.seal img{width:100%;height:100%}
 
-/* products */
-.shop{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(4rem,8vw,7.5rem) 0}
-.shop-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,5vw,5.5rem);align-items:start}
-.shop-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2.4rem}
-.shop h2{font-size:var(--s4)}
-.shop-head p{max-width:30ch;color:var(--ink-2);font-size:.98rem}
+/* hero: split */
+.hero{padding:clamp(2rem,5vw,4rem) 0 clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3.2rem,1rem + 5.6vw,6.4rem);margin:1.1rem 0 1.5rem}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.1em}
+.hero h1 .ln>span{display:block}
+.hero h1 em{color:var(--leaf)}
+.hero .lead{font-size:clamp(1.08rem,1rem + .35vw,1.28rem);color:var(--ink-2);max-width:34ch;line-height:1.55}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem;margin-top:2.2rem}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2.4rem;margin-top:2.8rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-2)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--ink);line-height:1.1}
+.hero-media{position:relative}
+.hero-media .ph{overflow:hidden;border-radius:10px;aspect-ratio:896/1095;background:var(--paper-2)}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:-1.6rem;bottom:2.2rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;box-shadow:0 18px 40px -18px rgba(40,25,10,.45);font-size:.88rem;max-width:15rem}
+.tag b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.1;margin-bottom:.2rem}
+.tag .dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#6fa13e;margin-right:.4rem;box-shadow:0 0 0 0 rgba(111,161,62,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(111,161,62,0)}100%{box-shadow:0 0 0 0 rgba(111,161,62,0)}}
+
+/* zgodba */
+.story{background:var(--leaf-d);color:#efe7d4;padding:clamp(4.5rem,9vw,8rem) 0}
+.story .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(1.5rem,4vw,4rem)}
+.story .lbl{color:#b9c98f}
+.story blockquote{font-family:var(--serif);font-size:clamp(2rem,1.2rem + 2.9vw,3.9rem);line-height:1.08;letter-spacing:-.01em;color:#fbf4e4;max-width:22ch}
+.story blockquote em{color:#d7c48a}
+.story p{margin-top:1.8rem;max-width:46ch;color:#cfc6ad}
+
+/* gajbica */
+.box{padding:clamp(4.5rem,9vw,8rem) 0}
+.box-head{max-width:40rem;margin-bottom:3rem}
+.box-head h2{font-size:var(--s4);margin:.9rem 0 1rem}
+.box-head p{color:var(--ink-2)}
+.box-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.q{padding:1.8rem 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:1px solid var(--ink);padding-top:1.6rem}
+.q h3{font-family:var(--sans);font-weight:600;font-size:1.05rem;letter-spacing:0;line-height:1.3;margin-bottom:1rem;display:flex;gap:.8rem;align-items:baseline}
+.q h3 span{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--ink-3);font-size:1.25rem}
+.q .hint{font-size:.9rem;color:var(--ink-2);margin:-.5rem 0 1rem}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.opt{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;cursor:pointer;transition:border-color .2s,background .2s,transform .35s var(--spring)}
+.opt:hover{border-color:var(--ink-3);transform:translateY(-2px)}
+.opt[aria-pressed="true"]{border-color:var(--leaf-d);background:var(--leaf-2);box-shadow:inset 0 0 0 1px var(--leaf-d)}
+.opt .who{display:flex;gap:3px;height:22px;align-items:flex-end;margin-bottom:.7rem;color:var(--leaf-d)}
+.opt b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.05}
+.opt small{display:block;color:var(--ink-2);font-size:.86rem;margin-top:.2rem}
+.opt .pr{display:block;margin-top:.7rem;font-weight:600;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;background:var(--paper-2);border-radius:9999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:9999px;padding:.6rem 1.1rem;cursor:pointer;font-size:.95rem;font-weight:500;color:var(--ink-2);transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:9999px;padding:.5rem .95rem .5rem .8rem;cursor:pointer;font-size:.93rem;display:inline-flex;align-items:center;gap:.45rem;transition:all .2s}
+.chip i{display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--leaf-2);color:var(--leaf-d);font-style:normal;font-size:.7rem}
+.chip i::before{content:"✓"}
+.chip[aria-pressed="true"]{background:transparent;color:var(--ink-3);text-decoration:line-through;border-style:dashed}
+.chip[aria-pressed="true"] i{background:#ead7d3;color:var(--beet)}
+.chip[aria-pressed="true"] i::before{content:"✕"}
+.days{display:flex;flex-wrap:wrap;gap:.45rem}
+.days button{width:3.1rem;height:3.1rem;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:.9rem;transition:all .2s}
+.days button[aria-pressed="true"]{background:var(--leaf-d);border-color:var(--leaf-d);color:var(--paper)}
+
+.sum{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.6rem 1.4rem}
+.crate{width:100%;height:auto;display:block;margin:-.3rem 0 .6rem}
+.crate .veg{transform-box:fill-box;transform-origin:50% 100%}
+.sum h3{font-size:2rem;margin-bottom:.15rem}
+.sum .meta{color:var(--ink-2);font-size:.93rem}
+.sum dl{margin:1.1rem 0 .4rem;border-top:1px dashed var(--line)}
+.sum dl div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.sum dt{color:var(--ink-2)}
+.sum dd{text-align:right}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin:1rem 0 .2rem}
+.sum .tot b{font-family:var(--serif);font-weight:400;font-size:2.5rem;font-variant-numeric:tabular-nums;line-height:1}
+.sum .mo{font-size:.86rem;color:var(--ink-3);text-align:right;margin-bottom:1.2rem}
+.sum .btn{width:100%}
+.sum .note{font-size:.82rem;color:var(--ink-3);margin-top:.9rem;text-align:center}
+.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.08)}}
+.season{margin-top:2rem;font-size:.92rem;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;padding:1.2rem 1.3rem;background:var(--paper-2);border-radius:10px}
+.season b{color:var(--ink);font-weight:600}
+
+/* enkratno */
+.once{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(4rem,8vw,7rem) 0}
+.once-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.once h2{font-size:var(--s4);margin:.9rem 0 1rem}
+.once .intro p{color:var(--ink-2);max-width:32ch}
+.once .intro .sel{margin-top:1.8rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:.93rem}
+.once .intro .sel b{font-family:var(--serif);font-weight:400;font-size:1.6rem;display:block}
 .rows{list-style:none;border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:2.4rem 96px minmax(0,1fr) auto auto;align-items:center;gap:1.2rem;padding:1.35rem 0;border-bottom:1px solid var(--line);transition:background .3s}
-.row .pic{width:96px;height:74px;transition:transform .5s var(--ease)}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;align-items:center;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--line);transition:background .3s}
+.row .pic{width:88px;height:68px;transition:transform .5s var(--ease)}
 .row .pic img{width:100%;height:100%;object-fit:contain}
-.row .pic.none{visibility:hidden}
+.row .pic.txt{display:grid;place-items:center;border-radius:50%;width:56px;height:56px;margin:0 16px;background:var(--leaf-2);font-family:var(--serif);font-size:1.6rem;color:var(--leaf-d)}
 .row:hover .pic{transform:rotate(-4deg) scale(1.06)}
-.row.on .pic{transform:scale(1.1)}
-.rows.nopics .row{grid-template-columns:2.4rem minmax(0,1fr) auto auto}
-.rows.nopics .pic{display:none}
-.row .no{font-family:var(--serif);font-style:italic;color:var(--ink-3);font-size:1.1rem}
-.row h3{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);line-height:1.05}
+.row h3{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.2rem);line-height:1.05}
 .row small{display:block;color:var(--ink-2);font-size:.9rem;margin-top:.25rem}
 .row .price{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:.95rem;text-align:right;white-space:nowrap}
-.row .price b{color:var(--ink);font-weight:600;font-size:1.05rem}
-.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
-.step button{width:2.5rem;height:2.5rem;border:0;background:none;font:500 1.2rem/1 var(--sans);color:var(--ink);cursor:pointer;transition:background .2s}
+.row .price b{color:var(--ink);font-weight:600}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.step button{width:2.5rem;height:2.5rem;border:0;background:none;font-size:1.2rem;cursor:pointer}
 .step button:hover{background:var(--paper-2)}
 .step output{min-width:3.6rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:500;font-size:.95rem}
-.row.on{background:linear-gradient(90deg,transparent,var(--rosemary-2) 30%,transparent)}
-.row.on .no{color:var(--rosemary)}
+.row.on{background:linear-gradient(90deg,transparent,var(--leaf-2) 30%,transparent)}
 
-.crate{position:sticky;top:96px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1.6rem}
-.crate .art{width:86%;margin:.2rem auto 1rem;transform-origin:50% 90%}
-.crate .art.hop{animation:hop .5s var(--ease)}
-@keyframes hop{35%{transform:translateY(-8px) rotate(-2deg)}70%{transform:translateY(1px)}}
-.crate h3{font-size:1.9rem;margin-bottom:.2rem}
-.crate .empty{color:var(--ink-2);font-size:.95rem}
-.crate ul{list-style:none;margin:1rem 0;font-size:.95rem}
-.crate li{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed var(--line)}
-.crate .tot{display:flex;justify-content:space-between;align-items:baseline;margin:1rem 0 1.3rem}
-.crate .tot b{font-family:var(--serif);font-weight:400;font-size:2.2rem;font-variant-numeric:tabular-nums}
-.crate .btn{width:100%;justify-content:center}
-.crate .note{font-size:.82rem;color:var(--ink-3);margin-top:.9rem;text-align:center}
-.bump{animation:bump .45s var(--ease)}
-@keyframes bump{40%{transform:scale(1.18)}}
-
-/* orchard */
-.orchard{position:relative;height:clamp(460px,88vh,860px);overflow:hidden;color:#fff8ea}
-.orchard img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;object-position:50% 40%}
-.orchard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,10,0) 35%,rgba(30,20,10,.55))}
-.orchard .wrap{position:relative;z-index:1;height:100%;display:flex;align-items:flex-end;padding-bottom:clamp(2.5rem,6vw,5rem)}
-.orchard h2{font-size:var(--s4);max-width:14ch}
-.orchard p{max-width:34ch;margin-top:1rem;color:#efe4cf}
-
-/* how */
+/* kako */
 .how{padding:clamp(4.5rem,9vw,8rem) 0}
-.how-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6.5rem);align-items:center}
-.how-media{overflow:hidden;border-radius:2px;aspect-ratio:4/4.9}
-.how-media img{width:100%;height:100%;object-fit:cover}
-.how h2{font-size:var(--s4);margin:1rem 0 2.6rem;max-width:12ch}
+.how-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem)}
+.how h2{font-size:var(--s4);margin:.9rem 0 0;max-width:11ch}
 .steps{list-style:none;counter-reset:s}
 .steps li{display:grid;grid-template-columns:4.2rem 1fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line)}
 .steps li:last-child{border-bottom:1px solid var(--line)}
-.steps li::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:3rem;line-height:.85;color:var(--rosemary)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:3rem;line-height:.85;color:var(--leaf)}
 .steps h3{font-family:var(--sans);font-weight:600;font-size:1.1rem;letter-spacing:0;line-height:1.3;margin-bottom:.3rem}
 .steps p{color:var(--ink-2)}
+.eko{margin-top:2.4rem;display:flex;gap:1.1rem;align-items:flex-start;padding:1.4rem;border-radius:12px;background:var(--leaf-2)}
+.eko svg{flex:none;color:var(--leaf-d)}
+.eko b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;margin-bottom:.3rem}
+.eko p{color:var(--ink-2);font-size:.95rem}
+
+/* faq */
+.faq{padding:0 0 clamp(4.5rem,9vw,8rem)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem)}
+.faq h2{font-size:var(--s4);margin-top:.9rem}
+details{border-top:1px solid var(--line);padding:1.2rem 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--leaf);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-2);margin-top:.6rem;max-width:56ch}
 
 /* order */
 .order{background:var(--ink);color:var(--paper);padding:clamp(4.5rem,9vw,8rem) 0}
 .order-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem)}
-.order h2{font-size:var(--s4);max-width:11ch}
-.order .lbl{color:#b8c48f}
+.order h2{font-size:var(--s4);max-width:11ch;margin-top:1rem}
+.order .lbl{color:#b9c98f}
 .order p.sub{color:#cdbfae;margin-top:1.3rem;max-width:34ch}
 .order .phone{display:inline-block;margin-top:2.4rem;font-family:var(--serif);font-size:clamp(2rem,1.5rem + 2vw,3rem);text-decoration:none;border-bottom:1px solid #6b5248}
 form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.2rem}
 .f{display:flex;flex-direction:column;gap:.45rem}
 .f.full{grid-column:1/-1}
 .f label{font-size:.85rem;color:#cdbfae}
-.f input,.f select,.f textarea{font:inherit;color:var(--paper);background:transparent;border:0;border-bottom:1px solid #6b5248;padding:.6rem 0;border-radius:0;outline:none;transition:border-color .25s}
+.f input,.f select,.f textarea{font:inherit;color:var(--paper);background:transparent;border:0;border-bottom:1px solid #6b5248;padding:.6rem 0;border-radius:0;outline:none}
 .f select option{color:var(--ink)}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--paper)}
-.f textarea{min-height:5.2rem;resize:vertical}
-.sumbox{grid-column:1/-1;background:rgba(245,239,227,.06);border:1px solid #5a4239;border-radius:4px;padding:1rem 1.1rem;font-size:.95rem;color:#e6dacb}
+.f textarea{min-height:4.6rem;resize:vertical}
+.type{grid-column:1/-1;display:flex;gap:.5rem;flex-wrap:wrap}
+.type button{border:1px solid #5a4239;background:none;color:#e6dacb;border-radius:9999px;padding:.6rem 1.1rem;cursor:pointer;font-size:.93rem}
+.type button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.sumbox{grid-column:1/-1;background:rgba(245,239,227,.06);border:1px solid #5a4239;border-radius:8px;padding:1rem 1.1rem;font-size:.95rem;color:#e6dacb}
 .sumbox b{color:var(--paper)}
 form .btn{background:var(--paper);color:var(--ink);justify-self:start;margin-top:.6rem}
 form .btn:hover{background:#fff}
+.ok{grid-column:1/-1;color:#cfe0a8;font-size:.95rem;display:none}
 
 footer{padding:3.5rem 0 6rem;font-size:.92rem;color:var(--ink-2)}
 .foot{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
-.foot img{width:92px}
-
-.pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--paper);font-size:.78rem;padding:.5rem .9rem;border-radius:4px;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.foot img{width:84px}
+.pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--paper);font-size:.78rem;padding:.5rem .9rem;border-radius:6px;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
 .pv a{color:#d9c9a8}
+.dock{display:none}
 
-/* reveal initial states (only with JS) */
-.js .rv{opacity:0;transform:translateY(28px)}
+.js .rv{opacity:0;transform:translateY(26px)}
 
 @media (max-width:960px){
-  .hero h1 .ln{white-space:normal}
-  .hero{min-height:calc(100svh - 72px)}
-  .hero .shade{background:linear-gradient(180deg,rgba(30,18,12,0) 0%,rgba(30,18,12,.15) 30%,rgba(30,18,12,.75) 52%,rgba(30,18,12,.95) 66%)}
-  .hero .inner{padding-top:21rem;padding-bottom:2.6rem}
-  .hero .bg{bottom:40%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
-  .hero .bg img{height:100%}
-  .hero{background:#1e120c}
-  .seal{top:18px;bottom:auto;width:96px}
   .nav ul{display:none}
   .nav .btn{margin-left:auto}
-  .shop-grid,.how-grid,.order-grid{grid-template-columns:1fr}
-  .crate{position:static}
-  .crate .art{max-width:240px;margin:0 auto}
-  .shop-head{flex-direction:column;align-items:flex-start;gap:1rem}
-  .how-media{aspect-ratio:4/3.4}
+  .hero-grid,.box-grid,.once-grid,.how-grid,.faq-grid,.order-grid,.story .wrap{grid-template-columns:1fr}
+  .hero-media{order:-1;max-width:520px}
+  .hero-media .ph{aspect-ratio:4/3.3}
+  .tag{left:auto;right:1rem;bottom:-1.4rem}
+  .sum{position:static}
+  .crate{max-width:340px;margin:0 auto .6rem}
 }
 @media (max-width:560px){
   .brand b{font-size:1.2rem}
   .brand img{width:40px;height:40px}
-  .facts{gap:1.4rem;margin-top:2rem}
-  .hero .hero-cta{gap:1rem 1.4rem}
-  .facts b{font-size:1.55rem}
-  .row,.rows.nopics .row{grid-template-columns:64px minmax(0,1fr) auto;gap:.3rem .9rem;padding:1.1rem 0}
-  .rows.nopics .row{grid-template-columns:minmax(0,1fr) auto}
-  .row .no{display:none}
-  .row .pic{width:64px;height:54px;grid-row:1/3}
+  .facts{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .facts b{font-size:1.45rem}
+  .sizes{grid-template-columns:1fr}
+  .opt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.2rem 1rem}
+  .opt .who{grid-row:1/3;margin:0;min-width:44px}
+  .opt .who svg{flex:none}
+  .opt .pr{grid-column:3;grid-row:1/3;margin:0}
+  .row{grid-template-columns:64px minmax(0,1fr) auto;gap:.3rem .9rem;padding:1.1rem 0}
+  .row .pic{width:64px;height:52px;grid-row:1/3}
+  .row .pic.txt{width:46px;height:46px;margin:0 9px}
   .row .price{grid-column:2;grid-row:2;text-align:left}
   .row .step{grid-column:3;grid-row:1/3}
-  .rows.nopics .row .price{grid-column:1}
-  .rows.nopics .row .step{grid-column:2}
   form{grid-template-columns:1fr}
-  .pv{font-size:.72rem;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+  .pv{bottom:auto;top:78px;font-size:.72rem;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+  .dock{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:55;background:var(--ink);color:var(--paper);border-radius:12px;padding:.6rem .6rem .6rem 1rem;align-items:center;justify-content:space-between;gap:1rem;box-shadow:0 16px 40px -14px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .45s var(--ease)}
+  .dock.show{transform:none}
+  .dock span{font-size:.88rem;line-height:1.25}
+  .dock b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+  .dock .btn{background:var(--paper);color:var(--ink);padding:.7rem 1rem;font-size:.9rem}
 }
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -217,77 +265,151 @@ footer{padding:3.5rem 0 6rem;font-size:.92rem;color:var(--ink-2)}
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="img/logo.webp" alt="Pr' Janezovih kmetija"><b>Pr' Janezovih</b></a>
     <ul>
-      <li><a href="#pridelki">Pridelki</a></li>
+      <li><a href="#gajbica">Tedenska gajbica</a></li>
+      <li><a href="#enkratno">Enkratno naročilo</a></li>
       <li><a href="#kako">Kako poteka</a></li>
-      <li><a href="#narocilo">Naročilo</a></li>
     </ul>
-    <a class="btn sm crate-pill" href="#pridelki">Zabojček <i id="badge">0</i></a>
+    <a class="btn sm" href="#gajbica">Izberi gajbico</a>
   </div>
 </header>
 
 <main>
 <section class="hero">
-  <div class="bg"><img id="heroImg" src="img/hero.webp" alt="Lesen zabojček z jabolki, hruškami in krompirjem na mizi pred kmečko hišo"></div>
-  <div class="shade"></div>
-  <div class="wrap inner">
-      <span class="lbl rv">Domača kmetija · dostava do vrat</span>
-      <h1><span class="ln"><span>Zabojček s kmetije,</span></span><span class="ln"><span><em>pripeljan do vrat.</em></span></span></h1>
-      <p class="lead rv">Jabolka, hruške in krompir z naše kmetije. Izberete, koliko česa želite, mi pa zabojček pripeljemo k vam domov.</p>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="lbl rv">Domača zelenjava s kmetije, dostava do vrat</span>
+      <h1><span class="ln"><span>Zelenjava, pobrana</span></span><span class="ln"><span><em>na dan dostave.</em></span></span></h1>
+      <p class="lead rv">Vsak teden vam pripeljemo gajbico domače zelenjave, veliko ravno za vašo družino. Dostavljamo vsak dan, tudi do Ljubljane.</p>
       <div class="hero-cta rv">
-        <a class="btn" href="#pridelki">Sestavi zabojček <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
-        <a class="tlink" href="#kako">Kako poteka dostava</a>
+        <a class="btn" href="#gajbica">Sestavi tedensko gajbico <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="tlink" href="#enkratno">Ali naročite samo enkrat</a>
       </div>
       <div class="facts rv">
-        <div><b>3 min</b>za naročilo</div>
-        <div><b>0 €</b>plačilo vnaprej</div>
-        <div><b>Domače</b>brez vmesnih trgovin</div>
+        <div><b>Isti dan</b>pobrano in pripeljano</div>
+        <div><b>Vsak dan</b>dostava do Ljubljane</div>
+        <div><b>0 €</b>vezave, odpoveste s klicem</div>
       </div>
-  </div>
-  <div class="seal" id="seal"><img src="img/logo.webp" alt=""></div>
-</section>
-
-<section class="shop" id="pridelki">
-  <div class="wrap shop-grid">
-    <div>
-      <div class="shop-head">
-        <div><span class="lbl">Ta teden na voljo</span><h2 style="margin-top:.8rem">Kaj damo<br>v zabojček?</h2></div>
-        <p>Dodajte po kilogramih. Vsebino zabojčka vidite sproti, potrdimo jo po telefonu.</p>
-      </div>
-      <ul class="rows" id="rows"></ul>
     </div>
-    <aside class="crate" aria-live="polite">
-      <img class="art" id="crateArt" src="img/zabojcek.webp" alt="Lesen zabojček z jabolki, hruškami in krompirjem">
-      <h3>Vaš zabojček</h3>
-      <p class="empty" id="empty">Še prazen. Dodajte pridelke na levi.</p>
-      <ul id="list"></ul>
-      <div class="tot"><span>Skupaj, okvirno</span><b id="total">0,00 €</b></div>
-      <a class="btn" href="#narocilo">Nadaljuj na naročilo</a>
-      <p class="note">Plačate ob prevzemu, z gotovino ali kartico.</p>
-    </aside>
+    <div class="hero-media rv">
+      <div class="ph"><img id="heroImg" src="img/dostava.webp" alt="Lesena gajbica s krompirjem, čebulo in korenjem na pragu hiše"></div>
+      <div class="tag"><b>Danes zjutraj</b><span class="dot"></span>pobrano za današnje dostave</div>
+    </div>
   </div>
 </section>
 
-<section class="orchard" aria-label="Sadovnjak">
-  <img id="orchImg" src="img/sadovnjak.webp" alt="Jesenski sadovnjak z jabolki v travi in lesenimi zaboji">
+<section class="story" aria-label="Kako delamo">
   <div class="wrap">
+    <span class="lbl rv">Kako delamo</span>
     <div>
-      <h2 class="rv">Iz našega sadovnjaka naravnost k vam.</h2>
-      <p class="rv">Brez skladišč in vmesnih trgovin. Kar oberemo, pripeljemo v zabojčku.</p>
+      <blockquote class="rv">Letos smo mladi krompir kopali samo po naročilu. Kolikor ste ga naročili, toliko smo ga izkopali, <em>in isti dan je bil že v Ljubljani.</em></blockquote>
+      <p class="rv">Tako zdaj delamo z vso zelenjavo. Nič ne čaka v skladišču ali na polici trgovine, zato je na vaši mizi, ko je še sveže.</p>
     </div>
+  </div>
+</section>
+
+<section class="box" id="gajbica">
+  <div class="wrap">
+    <div class="box-head">
+      <span class="lbl">Tedenska gajbica</span>
+      <h2>Gajbica po meri vaše družine.</h2>
+      <p>Izberete velikost in kako pogosto jo želite, označite, česa ne jeste, in izberete dan dostave. Vse ostalo uredimo mi.</p>
+    </div>
+    <div class="box-grid">
+      <div>
+        <div class="q">
+          <h3><span>1</span>Koliko vas je doma?</h3>
+          <div class="sizes" id="sizes"></div>
+        </div>
+        <div class="q">
+          <h3><span>2</span>Kako pogosto?</h3>
+          <div class="seg" id="freq">
+            <button type="button" data-f="1" aria-pressed="true">Vsak teden</button>
+            <button type="button" data-f="2" aria-pressed="false">Vsakih 14 dni</button>
+          </div>
+        </div>
+        <div class="q">
+          <h3><span>3</span>Česa ne želite?</h3>
+          <p class="hint">Kliknite, kar izpustimo. Namesto tega vam damo več druge zelenjave.</p>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="q">
+          <h3><span>4</span>Kateri dan naj pripeljemo?</h3>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="season">
+          <b>Pozimi</b><span>krompir, čebula, korenje, zelje, rdeča pesa, por</span>
+          <b>Poleti</b><span>mladi krompir, solata, paradižnik, paprika, kumare, bučke, fižol</span>
+        </div>
+      </div>
+
+      <aside class="sum" aria-live="polite">
+        <svg class="crate" id="crate" viewBox="0 0 400 230" role="img" aria-label="Gajbica zelenjave">
+          <g id="vegs"></g>
+          <g>
+            <path d="M40 112h320l-14 104a10 10 0 0 1-10 8H64a10 10 0 0 1-10-8z" fill="#b98a5c"/>
+            <path d="M40 112h320v16H40z" fill="#a37548"/>
+            <path d="M48 150h304M51 184h298" stroke="#8d6239" stroke-width="3"/>
+            <path d="M40 112h320l-2 12H42z" fill="#c99a69"/>
+            <rect x="170" y="134" width="60" height="12" rx="6" fill="#6e4a2a"/>
+          </g>
+        </svg>
+        <h3 id="sName">Srednja gajbica</h3>
+        <p class="meta" id="sMeta">za 3 do 4 osebe · okrog 7 kg</p>
+        <dl>
+          <div><dt>Dostava</dt><dd id="sFreq">vsak teden</dd></div>
+          <div><dt>Dan</dt><dd id="sDay">sreda</dd></div>
+          <div><dt>Brez</dt><dd id="sNo">vse po sezoni</dd></div>
+        </dl>
+        <div class="tot"><span>Na dostavo</span><b id="sPrice">22 €</b></div>
+        <p class="mo" id="sMo">okrog 95 € na mesec</p>
+        <a class="btn" href="#narocilo" id="toOrder">Naroči tedensko gajbico <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <p class="note">Plačate ob prevzemu. Teden izpustite ali odpoveste s klicem ali SMS-om.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="once" id="enkratno">
+  <div class="wrap once-grid">
+    <div class="intro">
+      <span class="lbl">Enkratno naročilo</span>
+      <h2>Samo enkrat? Tudi prav.</h2>
+      <p>Naročite toliko, kot potrebujete. Zjutraj poberemo, popoldne je pri vas.</p>
+      <div class="sel" id="onceSel"><b>0,00 €</b>Dodajte zelenjavo na seznamu.</div>
+    </div>
+    <ul class="rows" id="rows"></ul>
   </div>
 </section>
 
 <section class="how" id="kako">
   <div class="wrap how-grid">
-    <div class="how-media rv"><img src="img/dostava.webp" alt="Zabojček zelenjave in jabolk na pragu hiše"></div>
     <div>
       <span class="lbl">Kako poteka</span>
-      <h2>Trije koraki do polne kleti.</h2>
+      <h2>Od njive do vaših vrat v enem dnevu.</h2>
+    </div>
+    <div>
       <ol class="steps">
-        <li class="rv"><div><h3>Sestavite zabojček</h3><p>Na strani izberete pridelke in količino. Ne potrebujete računa ne gesla.</p></div></li>
-        <li class="rv"><div><h3>Pokličemo vas</h3><p>Potrdimo vsebino in se dogovorimo za dan dostave, ki vam ustreza.</p></div></li>
-        <li class="rv"><div><h3>Pripeljemo do vrat</h3><p>Zabojček dostavimo na dom. Plačate šele ob prevzemu.</p></div></li>
+        <li class="rv"><div><h3>Izberete gajbico ali zelenjavo</h3><p>Na tej strani, v dveh minutah. Brez registracije in gesla.</p></div></li>
+        <li class="rv"><div><h3>Pokličemo vas</h3><p>Potrdimo vsebino, dan in uro dostave, ki vam ustreza.</p></div></li>
+        <li class="rv"><div><h3>Zjutraj poberemo, isti dan pripeljemo</h3><p>Gajbico dobite na dom, plačate ob prevzemu. Pri naročnini se to ponovi vsak teden, dokler ne rečete drugače.</p></div></li>
       </ol>
+      <div class="eko rv">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 36V18M20 18c0-8 6-13 15-13 0 9-6 14-15 13ZM20 24c0-6-5-10-13-10 0 7 5 11 13 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div><b>Na poti k ekološki pridelavi</b><p>V nekaj letih bo vsa zelenjava s kmetije pridelana ekološko. Kdor je z nami že danes, bo to dobil prvi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap faq-grid">
+    <div><span class="lbl">Vprašanja</span><h2>Še kaj vas zanima?</h2></div>
+    <div>
+      <details><summary>Kaj, če ta teden ne potrebujem gajbice?</summary><p>Pokličite ali pošljite SMS do dneva prej in tisti teden izpustimo. Plačate samo gajbice, ki jih dobite.</p></details>
+      <details><summary>Kaj, če me ni doma?</summary><p>Dogovorimo se za mesto, kjer gajbico pustimo, ali za drugo uro. Večina jo dobi na pragu ali pri sosedu.</p></details>
+      <details><summary>Kam dostavljate?</summary><p>V okolico kmetije in vsak dan do Ljubljane. Če niste prepričani, ali ste na poti, nas pokličite.</p></details>
+      <details><summary>Lahko kdaj zamenjam velikost gajbice?</summary><p>Seveda. Ko pride obisk ali greste na dopust, samo sporočite in naslednjo gajbico prilagodimo.</p></details>
+      <details><summary>Kako plačam?</summary><p>Ob prevzemu, z gotovino ali nakazilom. Predplačila ni.</p></details>
     </div>
   </div>
 </section>
@@ -296,19 +418,24 @@ footer{padding:3.5rem 0 6rem;font-size:.92rem;color:var(--ink-2)}
   <div class="wrap order-grid">
     <div>
       <span class="lbl">Naročilo</span>
-      <h2 style="margin-top:1rem">Kam naj pripeljemo?</h2>
-      <p class="sub">Pustite podatke in vas pokličemo v enem dnevu. Raje kličete sami? Tudi prav.</p>
+      <h2>Kam naj pripeljemo?</h2>
+      <p class="sub">Pustite podatke in vas pokličemo v enem dnevu. Raje pokličete sami? Tudi prav.</p>
       <a class="phone" href="tel:+386000000000">0XX XXX XXX</a>
     </div>
     <form id="form">
-      <div class="sumbox" id="sum">Zabojček je še prazen. <a href="#pridelki" style="color:#fff">Dodajte pridelke</a>.</div>
+      <div class="type" id="type">
+        <button type="button" data-t="nar" aria-pressed="true">Tedenska gajbica</button>
+        <button type="button" data-t="enk" aria-pressed="false">Enkratno naročilo</button>
+      </div>
+      <div class="sumbox" id="sum"></div>
       <div class="f"><label for="n">Ime in priimek</label><input id="n" required autocomplete="name"></div>
       <div class="f"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"></div>
       <div class="f full"><label for="a">Naslov za dostavo</label><input id="a" required autocomplete="street-address"></div>
       <div class="f"><label for="k">Kraj</label><input id="k" required autocomplete="address-level2"></div>
-      <div class="f"><label for="d">Želeni dan</label><select id="d"><option>Kadarkoli</option><option>Med tednom</option><option>Sobota</option></select></div>
-      <div class="f full"><label for="o">Opomba</label><textarea id="o" placeholder="npr. pustite na pragu, pozvonite dvakrat"></textarea></div>
+      <div class="f"><label for="e">E-pošta (ni obvezno)</label><input id="e" type="email" autocomplete="email"></div>
+      <div class="f full"><label for="o">Opomba</label><textarea id="o" placeholder="npr. pustite na pragu, imamo psa, pokličite pred prihodom"></textarea></div>
       <button class="btn" type="submit">Pošlji naročilo <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <p class="ok" id="ok">Odpira se vaš e-poštni program z izpolnjenim naročilom. Pokličemo vas v enem dnevu.</p>
     </form>
   </div>
 </section>
@@ -317,54 +444,121 @@ footer{padding:3.5rem 0 6rem;font-size:.92rem;color:var(--ink-2)}
 <footer>
   <div class="wrap foot">
     <img src="img/logo.webp" alt="Pr' Janezovih kmetija">
-    <div>Kmetija Pr' Janezovih · dostava domačih pridelkov<br>Naslov in telefon dopolnimo</div>
+    <div>Kmetija Pr' Janezovih · domača zelenjava, dostava do vrat<br>Naslov in telefon dopolnimo</div>
     <a class="tlink" href="#top">Na vrh</a>
   </div>
 </footer>
 
+<div class="dock" id="dock"><span id="dockTxt">Srednja gajbica<br><b>22 €</b> na teden</span><a class="btn" href="#narocilo">Naroči</a></div>
 <div class="pv">Predogled · pripravil <a href="https://spletniatelje.si">Spletni Atelje</a> · cene in kontakt so primer</div>
 
 <script>
-const P=[
- {id:'jab',slika:'jabolka',ime:'Jabolka',opis:'idared, zlati delišes, jonagold',cena:1.5},
- {id:'hru',slika:'hruske',ime:'Hruške',opis:'viljamovka in konferans',cena:2.2},
- {id:'kro',slika:'krompir',ime:'Krompir',opis:'rumeni, za vse vrste kuhe',cena:.9},
- {id:'ceb',slika:'cebula',ime:'Čebula',opis:'rumena, s kmetije',cena:1.2},
- {id:'kor',slika:'korenje',ime:'Korenje',opis:'sladko, pozno jesensko',cena:1.3}
+const eur=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',').replace(',00','')+' €';
+const eur2=v=>v.toFixed(2).replace('.',',')+' €';
+const SIZES=[
+ {id:'m',ime:'Mala gajbica',kdo:'za 1 do 2 osebi',kg:4,cena:14,n:2,veg:9},
+ {id:'s',ime:'Srednja gajbica',kdo:'za 3 do 4 osebe',kg:7,cena:22,n:4,veg:15},
+ {id:'v',ime:'Velika gajbica',kdo:'za 5 oseb ali več',kg:10,cena:30,n:6,veg:22}
 ];
-function chkPics(){const r=document.getElementById('rows');if(r&&r.querySelectorAll('.pic.none').length===r.querySelectorAll('.pic').length)r.classList.add('nopics')}
-const Q={}; const eur=v=>v.toFixed(2).replace('.',',')+' €';
-const rows=document.getElementById('rows');
-rows.innerHTML=P.map((p,i)=>`<li class="row rv" data-id="${p.id}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="pic"><img src="img/${p.slika}.webp" alt="" onerror="this.parentNode.classList.add('none');chkPics()"></span><div><h3>${p.ime}</h3><small>${p.opis}</small></div><span class="price"><b>${eur(p.cena)}</b> / kg</span><div class="step"><button type="button" data-d="-1" aria-label="Manj ${p.ime}">−</button><output>0 kg</output><button type="button" data-d="1" aria-label="Več ${p.ime}">+</button></div></li>`).join('');
-rows.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.row');const id=r.dataset.id;const step=+b.dataset.d*(id==='kro'?5:2);Q[id]=Math.max(0,(Q[id]||0)+step);r.querySelector('output').textContent=Q[id]+' kg';r.classList.toggle('on',Q[id]>0);render()});
-function render(){
- const items=P.filter(p=>Q[p.id]>0);const tot=items.reduce((s,p)=>s+p.cena*Q[p.id],0);const kg=items.reduce((s,p)=>s+Q[p.id],0);
- document.getElementById('list').innerHTML=items.map(p=>`<li><span>${p.ime} · ${Q[p.id]} kg</span><span>${eur(p.cena*Q[p.id])}</span></li>`).join('');
- document.getElementById('empty').style.display=items.length?'none':'';
- const t=document.getElementById('total');t.textContent=eur(tot);
- const bd=document.getElementById('badge');bd.textContent=kg;bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump');const ca=document.getElementById('crateArt');ca.classList.remove('hop');void ca.offsetWidth;ca.classList.add('hop');
- document.getElementById('sum').innerHTML=items.length?`<b>V zabojčku:</b> ${items.map(p=>p.ime.toLowerCase()+' '+Q[p.id]+' kg').join(', ')} · okvirno <b>${eur(tot)}</b>`:'Zabojček je še prazen. <a href="#pridelki" style="color:#fff">Dodajte pridelke</a>.';
+const VEG=['krompir','čebula','korenje','zelje','rdeča pesa','por','solata','paradižnik','paprika','bučke','kumare','fižol'];
+const DAYS=[['pon','ponedeljek'],['tor','torek'],['sre','sreda'],['čet','četrtek'],['pet','petek'],['sob','sobota']];
+const S={size:1,f:1,no:new Set(),day:2,type:'nar'};
+
+const person='<svg width="12" height="22" viewBox="0 0 12 22" fill="currentColor"><circle cx="6" cy="4" r="3.4"/><path d="M0 22v-7a6 6 0 0 1 12 0v7z"/></svg>';
+document.getElementById('sizes').innerHTML=SIZES.map((s,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${i===S.size}"><span class="who">${person.repeat(s.n===6?5:s.n)}${s.n===6?'<span style="font-weight:700;font-size:.9rem;margin-left:2px">+</span>':''}</span><b>${s.ime.split(' ')[0]}</b><small>${s.kdo} · ~${s.kg} kg</small><span class="pr">${s.cena} €</span></button>`).join('');
+document.getElementById('chips').innerHTML=VEG.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="false"><i></i>${v}</button>`).join('');
+document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===S.day}" aria-label="${d[1]}">${d[0]}</button>`).join('');
+
+function press(wrap,attr,val){wrap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==val))}
+document.getElementById('sizes').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.size=+b.dataset.i;press(e.currentTarget,'i',S.size);drawCrate(true);update()};
+document.getElementById('freq').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f=+b.dataset.f;press(e.currentTarget,'f',S.f);update()};
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;S.no.has(v)?S.no.delete(v):S.no.add(v);b.setAttribute('aria-pressed',S.no.has(v));update()};
+document.getElementById('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.day=+b.dataset.d;press(e.currentTarget,'d',S.day);update()};
+
+/* gajbica: zelenjava iz preprostih oblik */
+const SHAPES={
+ krompir:(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r*1.25}" ry="${r}" fill="#c9a26a"/><circle cx="${x-r*.4}" cy="${y-r*.2}" r="1.6" fill="#9c7643"/><circle cx="${x+r*.5}" cy="${y+r*.25}" r="1.4" fill="#9c7643"/>`,
+ cebula:(x,y,r)=>`<path d="M${x} ${y-r*1.5}q${r*.2} ${r*.4} ${r*.15} ${r*.55}c${r*.9} ${r*.2} ${r*1.05} ${r*1.9} ${-r*.15} ${r*1.95}c${-r*1.2} 0 ${-r*1.3} ${-r*1.75} ${-r*.15} ${-r*1.95}q${-r*.05} ${-r*.15} ${r*.15} ${-r*.55}z" fill="#d79a4a"/>`,
+ korenje:(x,y,r)=>`<path d="M${x-r*.5} ${y-r*.9}l${r*1.1} -.2l${-r*.4} ${r*2.6}z" fill="#e0782f" transform="rotate(-28 ${x} ${y})"/><path d="M${x} ${y-r*1}l-3 -9M${x} ${y-r*1}l3 -10M${x} ${y-r*1}l0 -11" stroke="#5b8a2f" stroke-width="2.4" stroke-linecap="round" transform="rotate(-28 ${x} ${y})"/>`,
+ pesa:(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#8e2a3a"/><path d="M${x} ${y-r}l-4 -10M${x} ${y-r}l4 -11" stroke="#6e8f3a" stroke-width="2.4" stroke-linecap="round"/>`,
+ zelje:(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.5}" fill="#9fc06a"/><path d="M${x-r*.9} ${y}q${r*.9} ${-r*1.1} ${r*1.8} 0M${x-r*.6} ${y+r*.6}q${r*.6} ${-r*.8} ${r*1.2} 0" stroke="#7aa04b" stroke-width="2" fill="none"/>`,
+ por:(x,y,r)=>`<rect x="${x-r*.35}" y="${y-r*2.4}" width="${r*.7}" height="${r*2.8}" rx="${r*.3}" fill="#eef0d9" transform="rotate(14 ${x} ${y})"/><path d="M${x} ${y-r*2.2}l-6 -14M${x} ${y-r*2.2}l5 -15" stroke="#4f7a32" stroke-width="4" stroke-linecap="round" transform="rotate(14 ${x} ${y})"/>`
+};
+const ORDER=['krompir','cebula','korenje','zelje','pesa','por'];
+const EXCL={krompir:'krompir',cebula:'čebula',korenje:'korenje',zelje:'zelje',pesa:'rdeča pesa',por:'por'};
+function rnd(i){const x=Math.sin(i*99.13)*10000;return x-Math.floor(x)}
+let prevCount=0;
+function drawCrate(animate){
+ const s=SIZES[S.size];const g=document.getElementById('vegs');let kinds=ORDER.filter(k=>!S.no.has(EXCL[k]));if(!kinds.length)kinds=['krompir'];
+ const out=[];for(let i=0;i<s.veg;i++){const k=kinds[i%kinds.length];const col=i%11,row=Math.floor(i/11);const x=62+col*27+rnd(i)*10+(row%2)*12;const y=118-row*20-rnd(i+7)*8;const r=9+rnd(i+3)*3;out.push(`<g class="veg" data-i="${i}">${SHAPES[k](x,y,r)}</g>`)}
+ g.innerHTML=out.join('');
+ if(animate&&window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.from(g.querySelectorAll('.veg'),{y:-60,opacity:0,duration:.6,ease:'back.out(1.4)',stagger:.025})}
 }
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const items=P.filter(p=>Q[p.id]>0).map(p=>`${p.ime}: ${Q[p.id]} kg`).join('\n')||'(prazen zabojček)';const body=`Ime: ${v('n')}\nTelefon: ${v('t')}\nNaslov: ${v('a')}, ${v('k')}\nDan: ${v('d')}\n\nZabojček:\n${items}\n\nOpomba: ${v('o')}`;location.href='mailto:info@primer.si?subject='+encodeURIComponent('Naročilo zabojčka')+'&body='+encodeURIComponent(body)});
-const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>8),{passive:true});
+function update(){
+ const s=SIZES[S.size];const per=S.f===1?'vsak teden':'vsakih 14 dni';
+ document.getElementById('sName').textContent=s.ime;
+ document.getElementById('sMeta').textContent=`${s.kdo} · okrog ${s.kg} kg`;
+ document.getElementById('sFreq').textContent=per;
+ document.getElementById('sDay').textContent=DAYS[S.day][1];
+ document.getElementById('sNo').textContent=S.no.size?[...S.no].join(', '):'vse po sezoni';
+ const p=document.getElementById('sPrice');p.textContent=s.cena+' €';p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');
+ document.getElementById('sMo').textContent=`okrog ${Math.round(s.cena*(S.f===1?4.3:2.15))} € na mesec`;
+ document.getElementById('dockTxt').innerHTML=`${s.ime}<br><b>${s.cena} €</b> ${S.f===1?'na teden':'na 14 dni'}`;
+ drawCrate(false);sumText();
+}
+
+/* enkratno */
+const P=[
+ {id:'kro',slika:'krompir',ime:'Krompir',opis:'skopan na dan dostave',cena:.9,step:5},
+ {id:'ceb',slika:'cebula',ime:'Čebula',opis:'rumena, domača',cena:1.2,step:1},
+ {id:'kor',slika:'korenje',ime:'Korenje',opis:'sladko, pozno jesensko',cena:1.3,step:1},
+ {id:'zel',crka:'Z',ime:'Zelje',opis:'cele glave, tudi za kisanje',cena:.8,step:2},
+ {id:'pes',crka:'P',ime:'Rdeča pesa',opis:'za solato ali sok',cena:1.4,step:1},
+ {id:'por',crka:'P',ime:'Por',opis:'na kos ali v šopku',cena:1.8,step:1}
+];
+const Q={};
+document.getElementById('rows').innerHTML=P.map(p=>`<li class="row" data-id="${p.id}">${p.slika?`<span class="pic"><img src="img/${p.slika}.webp" alt="" loading="lazy"></span>`:`<span class="pic txt">${p.crka}</span>`}<div><h3>${p.ime}</h3><small>${p.opis}</small></div><span class="price"><b>${eur2(p.cena)}</b> / kg</span><div class="step"><button type="button" data-d="-1" aria-label="Manj: ${p.ime}">−</button><output>0 kg</output><button type="button" data-d="1" aria-label="Več: ${p.ime}">+</button></div></li>`).join('');
+document.getElementById('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.row');const p=P.find(x=>x.id===r.dataset.id);Q[p.id]=Math.max(0,(Q[p.id]||0)+(+b.dataset.d)*p.step);r.querySelector('output').textContent=Q[p.id]+' kg';r.classList.toggle('on',Q[p.id]>0);
+ const tot=P.reduce((s,x)=>s+(Q[x.id]||0)*x.cena,0);const its=P.filter(x=>Q[x.id]>0);
+ document.getElementById('onceSel').innerHTML=its.length?`<b>${eur2(tot)}</b>${its.map(x=>x.ime.toLowerCase()+' '+Q[x.id]+' kg').join(', ')}`:'<b>0,00 €</b>Dodajte zelenjavo na seznamu.';
+ if(its.length&&S.type!=='enk')setType('enk');else sumText()};
+
+/* naročilo */
+function setType(t){S.type=t;press(document.getElementById('type'),'t',t);sumText()}
+document.getElementById('type').onclick=e=>{const b=e.target.closest('button');if(b)setType(b.dataset.t)};
+document.getElementById('toOrder').onclick=()=>setType('nar');
+function orderText(){
+ if(S.type==='nar'){const s=SIZES[S.size];return {html:`<b>${s.ime}</b> (${s.kdo}, ~${s.kg} kg) · ${S.f===1?'vsak teden':'vsakih 14 dni'} · ${DAYS[S.day][1]} · <b>${s.cena} €</b> na dostavo${S.no.size?'<br>Brez: '+[...S.no].join(', '):''}`,
+  txt:`Tedenska gajbica: ${s.ime} (${s.kdo}, ~${s.kg} kg)\nPogostost: ${S.f===1?'vsak teden':'vsakih 14 dni'}\nDan dostave: ${DAYS[S.day][1]}\nBrez: ${S.no.size?[...S.no].join(', '):'/'}\nCena: ${s.cena} € na dostavo`}}
+ const its=P.filter(x=>Q[x.id]>0);const tot=its.reduce((s,x)=>s+Q[x.id]*x.cena,0);
+ if(!its.length)return {html:'Seznam je še prazen. <a href="#enkratno" style="color:#fff">Dodajte zelenjavo</a>.',txt:'(prazno)'};
+ return {html:`<b>Enkratno:</b> ${its.map(x=>x.ime.toLowerCase()+' '+Q[x.id]+' kg').join(', ')} · okvirno <b>${eur2(tot)}</b>`,txt:'Enkratno naročilo:\n'+its.map(x=>`${x.ime}: ${Q[x.id]} kg`).join('\n')+`\nOkvirno: ${eur2(tot)}`}
+}
+function sumText(){document.getElementById('sum').innerHTML=orderText().html}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+ const body=`${orderText().txt}\n\nIme: ${v('n')}\nTelefon: ${v('t')}\nNaslov: ${v('a')}, ${v('k')}\nE-pošta: ${v('e')}\n\nOpomba: ${v('o')}`;
+ document.getElementById('ok').style.display='block';
+ location.href='mailto:info@primer.si?subject='+encodeURIComponent(S.type==='nar'?'Naročilo tedenske gajbice':'Enkratno naročilo zelenjave')+'&body='+encodeURIComponent(body)});
+
+const hd=document.querySelector('header');const dock=document.getElementById('dock');const box=document.getElementById('gajbica');const ord=document.getElementById('narocilo');
+addEventListener('scroll',()=>{hd.classList.toggle('scrolled',scrollY>8);const b=box.getBoundingClientRect(),o=ord.getBoundingClientRect();dock.classList.toggle('show',b.top<innerHeight*.5&&o.top>innerHeight*.9)},{passive:true});
+update();
 </script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script>
 (function(){
- if(!window.gsap){document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const show=()=>document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});
+ if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches){show();return}
  gsap.registerPlugin(ScrollTrigger);
  const E='expo.out';
  const tl=gsap.timeline({defaults:{ease:E}});
  tl.from('.hero h1 .ln>span',{yPercent:110,duration:1.2,stagger:.09})
-   .from('#heroImg',{scale:1.15,duration:2.2,ease:'power3.out'},0)
-   .to('.hero .rv',{opacity:1,y:0,duration:.9,stagger:.08},.35)
-   .from('#seal img',{scale:0,rotate:-90,duration:1,ease:'back.out(1.6)'},.9);
- gsap.to('#seal',{rotate:-14,y:-30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- gsap.to('#heroImg',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- ScrollTrigger.batch('.shop .rv,.how .rv,.orchard .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:E,stagger:.08})});
- gsap.fromTo('#orchImg',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.orchard',start:'top bottom',end:'bottom top',scrub:true}});
+   .to('.hero .rv',{opacity:1,y:0,duration:.9,stagger:.08},.3)
+   .from('#heroImg',{scale:1.12,duration:2,ease:'power3.out'},.3)
+   .from('.tag',{y:20,opacity:0,duration:.8,ease:'back.out(1.6)'},1);
+ ScrollTrigger.batch('.story .rv,.how .rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:E,stagger:.1})});
+ ScrollTrigger.create({trigger:'#crate',start:'top 85%',once:true,onEnter:()=>drawCrate(true)});
 })();
 </script>
 </body>
