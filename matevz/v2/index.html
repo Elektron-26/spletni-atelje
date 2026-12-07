@@ -7,7 +7,7 @@
 <title>Praznični paketi s kmetije Pr' Matevž, Reteče</title>
 <meta name="description" content="Pet prazničnih darilnih paketov z domačim sirom, maslom in medom iz Reteč pri Škofji Loki. Od 20 do 45 €, prevzem na kmetiji ali dostava.">
 <link rel="icon" href="../img/logo.webp">
-<meta name="theme-color" content="#2a3f2a">
+<meta name="theme-color" content="#edf0e6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -41,64 +41,49 @@ h2{font-size:clamp(2.2rem,1.4rem + 3vw,3.9rem)}
 .gumb:active{transform:scale(.96)}
 .mirno{font-size:.88rem;color:var(--siv2)}
 
-/* HERO */
-.hero{background:linear-gradient(165deg,#344d33 0%,#2a3f2a 55%,#233522 100%);color:#fff;position:relative;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 50%,rgba(226,201,140,.07),transparent 70%);z-index:-1}
-.vrh{display:flex;align-items:center;justify-content:space-between;height:76px}
-.znak{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
-.znak img{width:46px;height:46px;border-radius:var(--r-m);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
-.znak b{font-family:var(--head);font-weight:600;color:rgba(255,255,255,.92);font-size:1.25rem;letter-spacing:-.02em}
-.kosara{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .7rem 0 1rem;border-radius:var(--r-m);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.9);font-weight:700;text-decoration:none;font-size:.95rem;transition:background .15s}
-.kosara:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+/* HERO: svetla, z resnicno fotografijo iz sirarne */
+.hero{background:#edf0e6;color:var(--temna);position:relative;overflow:hidden}
+.vrh{display:flex;align-items:center;justify-content:space-between;height:84px}
+.znak{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--temna)}
+.znak img{width:44px;height:44px;border-radius:var(--r-s)}
+.znak b{font-family:var(--head);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
+.kosara{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .7rem 0 1rem;border-radius:var(--r-m);border:1px solid rgba(29,53,22,.18);color:var(--temna);font-weight:600;text-decoration:none;font-size:.95rem;transition:background .15s,border-color .15s}
+.kosara:hover{background:#fff;border-color:rgba(29,53,22,.32)}
 .kosara i{font-style:normal;display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:var(--r-s);background:var(--maslo);color:var(--temna);font-size:.82rem;padding:0 .35rem}
 .bump{animation:bump .45s var(--spring)}
 @keyframes bump{35%{transform:scale(1.3) rotate(-6deg)}}
-.hero-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(4.5rem,9vw,8rem)}
-.hero h1{font-size:clamp(2.5rem,.9rem + 3.9vw,4.7rem);font-weight:600;letter-spacing:-.03em;color:rgba(255,255,255,.95)}
-.hero h1 .v{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .v span{display:block}
-.hero .pod{font-size:clamp(1.08rem,1rem + .35vw,1.27rem);color:rgba(255,255,255,.66);line-height:1.75;max-width:40ch;margin-top:1.4rem}
-.akcija{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
-.akcija .mirno{color:rgba(255,255,255,.45)}
-.zaupanje{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid rgba(226,201,140,.25);font-size:.93rem;color:rgba(255,255,255,.55)}
-.zaupanje div{display:flex;align-items:center;gap:.6rem}
-.zaupanje svg{flex:none}
-.zaupanje b{color:rgba(255,255,255,.9);font-weight:600}
-
-/* pahljaca paketov */
-.pahljaca{position:relative;height:clamp(340px,34vw,460px)}
-.listek{position:absolute;width:62%;background:#f7f4ec;border-radius:var(--r-l);padding:9px 9px 0;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
-.listek img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
-.listek p{font-family:var(--roka);font-size:1.55rem;color:var(--temna);padding:.2rem .3rem .45rem;line-height:1.2}
-.listek:nth-child(1){left:0;top:10%;transform:rotate(-8deg);z-index:1}
-.listek:nth-child(2){left:20%;top:0;transform:rotate(3deg);z-index:2}
-.listek:nth-child(3){left:38%;top:30%;transform:rotate(-2deg);z-index:3}
-.pahljaca .etiketa{position:absolute;z-index:4;right:2%;bottom:4%;transform:rotate(8deg)}
+.hero-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(.5rem,2vw,1.5rem) 0 clamp(3.5rem,7vw,6rem)}
+.foto-h{margin:0}
+.foto-h .okvir{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#dfe4d6}
+.foto-h img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.foto-h figcaption{font-family:var(--roka);font-size:1.4rem;line-height:1.2;color:#56654e;margin-top:.75rem}
+.hero h1{font-size:clamp(2.3rem,.8rem + 3.3vw,3.8rem);font-weight:700;letter-spacing:-.015em;line-height:1.04}
+.hero .pod{font-size:clamp(1.05rem,1rem + .3vw,1.2rem);line-height:1.6;color:#4e5c46;max-width:42ch;margin-top:1.3rem}
+.akcija{margin-top:1.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.3rem}
+.akcija .mirno{color:#6c7865}
+.cenik{list-style:none;margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid rgba(29,53,22,.15);display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2.4rem;max-width:540px;font-size:.95rem}
+.cenik a{display:flex;align-items:baseline;gap:.5rem;text-decoration:none;color:var(--temna)}
+.cenik .pike{flex:1;border-bottom:1px dotted rgba(29,53,22,.35);transform:translateY(-.3em)}
+.cenik b{font-weight:600}
+.cenik a:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
 
 /* kraft etiketa s ceno */
 .etiketa{display:inline-block;background:var(--kraft);color:var(--temna);font-family:var(--roka);font-size:1.9rem;line-height:1;padding:.45rem .9rem .45rem 1.45rem;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .etiketa::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--mleko);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 
-/* nalaganje: en orkestriran trenutek */
+/* nalaganje: en trenutek, fotografija se odkrije */
 @media (prefers-reduced-motion:no-preference){
-  .vrh{animation:dvig .6s var(--ease) both}
-  .hero h1 .v span{animation:vrstica .9s var(--ease) both}
-  .hero h1 .v:nth-child(1) span{animation-delay:.2s}
-  .hero h1 .v:nth-child(2) span{animation-delay:.3s}
-  .hero h1 .v:nth-child(3) span{animation-delay:.4s}
-  .hero .pod{animation:dvig .7s var(--ease) .6s both}
-  .akcija{animation:dvig .7s var(--spring) .75s both}
-  .zaupanje{animation:dvig .7s var(--ease) .85s both}
-  .listek{animation:pad .9s var(--spring) both}
-  .listek:nth-child(1){animation-delay:.9s;--r:-8deg}
-  .listek:nth-child(2){animation-delay:1s;--r:3deg}
-  .listek:nth-child(3){animation-delay:1.1s;--r:-2deg}
-  .hero .etiketa{animation:obesi 1s var(--spring) 1.35s both}
+  .foto-h .okvir{animation:odkrij 1.1s var(--ease) .1s both}
+  .foto-h img{animation:blizje 1.8s var(--ease) .1s both}
+  .hero-t>*{animation:dvig .7s var(--ease) both}
+  .hero-t>:nth-child(1){animation-delay:.3s}
+  .hero-t>:nth-child(2){animation-delay:.42s}
+  .hero-t>:nth-child(3){animation-delay:.54s}
+  .hero-t>:nth-child(4){animation-delay:.66s}
 }
-@keyframes dvig{from{opacity:0;transform:translateY(18px)}}
-@keyframes vrstica{from{transform:translateY(105%)}}
-@keyframes pad{from{opacity:0;transform:translateY(-40px) rotate(calc(var(--r) - 6deg))}}
-@keyframes obesi{from{opacity:0;transform:rotate(30deg) translateY(-20px)}}
+@keyframes odkrij{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes blizje{from{transform:scale(1.1)}}
+@keyframes dvig{from{opacity:0;transform:translateY(14px)}}
 
 /* PAKETI */
 .paketi{padding:clamp(4rem,8vw,7rem) 0 clamp(3rem,6vw,5rem)}
@@ -217,7 +202,8 @@ footer{background:var(--temna);color:#b7c4ad;border-top:1px solid rgba(255,255,2
 
 @media (max-width:980px){
   .hero-g,.paketi-g,.kako-g,.onas-g,.nar-g{grid-template-columns:1fr}
-  .pahljaca{height:clamp(260px,62vw,380px);max-width:520px}
+  .foto-h{order:2;max-width:560px}
+  .foto-h .okvir{aspect-ratio:5/4}
   .voz{position:static}
 }
 @media (max-width:640px){
@@ -227,6 +213,7 @@ footer{background:var(--temna);color:#b7c4ad;border-top:1px solid rgba(255,255,2
   .uvodna{flex-direction:column;align-items:flex-start;gap:.6rem}
   .po-zeljah{flex-direction:column;align-items:flex-start}
   .urnik{grid-template-columns:auto auto}
+  .cenik{grid-template-columns:1fr}
   .znak b{font-size:1.05rem}
   .pv{bottom:76px;font-size:.7rem;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
   .dok{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:55;align-items:center;justify-content:space-between;gap:.8rem;background:var(--temna);color:#fff;border-radius:var(--r-l);padding:.55rem .55rem .55rem 1rem;box-shadow:0 16px 40px -14px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .35s var(--ease)}
@@ -247,23 +234,18 @@ footer{background:var(--temna);color:#b7c4ad;border-top:1px solid rgba(255,255,2
       <a class="kosara" href="#narocilo" aria-label="Košarica">Košarica <i id="znacka">0</i></a>
     </div>
     <div class="hero-g">
-      <div>
-        <h1><span class="v"><span>Domači sir</span></span><span class="v"><span>in maslo iz Reteč,</span></span><span class="v"><span>zavita za darilo.</span></span></h1>
-        <p class="pod">Pet prazničnih paketov iz naše sirarne in od sosednjih kmetij, od 20 do 45 €. Izberete paket, mi ga pripravimo za prevzem na kmetiji ali za dostavo.</p>
+      <figure class="foto-h">
+        <div class="okvir"><img src="../img/sirar.webp" alt="Matevž v sirarni vleče mocarelo" width="900" height="1200"></div>
+        <figcaption>Matevž v naši sirarni vleče mocarelo, ki je dobila zlato priznanje.</figcaption>
+      </figure>
+      <div class="hero-t">
+        <h1>Domači sir<br>in maslo iz Reteč,<br>zavita za darilo.</h1>
+        <p class="pod">Pet prazničnih paketov iz naše sirarne in od sosednjih kmetij. Izberete paket, mi ga pripravimo za prevzem na kmetiji ali za dostavo.</p>
         <div class="akcija">
           <a class="cta" href="#paketi">Izberi paket za darilo</a>
           <span class="mirno">Plačate ob prevzemu. Naročilo potrdimo v enem dnevu.</span>
         </div>
-        <div class="zaupanje">
-          <div><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="15" r="8" fill="#f5c948"/><path d="M9 2l4 6 4-6" stroke="#fff" stroke-width="2"/><text x="13" y="19" text-anchor="middle" font-size="9" font-weight="800" fill="#1d3516">1</text></svg><span><b>Zlata mocarela</b>, iz naše sirarne</span></div>
-          <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" stroke="#fff" stroke-width="2"/></svg><span>Tretja generacija na kmetiji</span></div>
-        </div>
-      </div>
-      <div class="pahljaca" aria-hidden="true">
-        <div class="listek"><img src="../img/paket-mojca.webp" alt=""><p>Mojca</p></div>
-        <div class="listek"><img src="../img/paket-berti.webp" alt=""><p>Vroči Berti</p></div>
-        <div class="listek"><img src="../img/paket-kajla.webp" alt=""><p>Kekčeva kajla</p></div>
-        <span class="etiketa">od 20 €</span>
+        <ul class="cenik" aria-label="Paketi in cene"><li><a href="#paketi"><span>Kekčeva kajla</span><span class="pike"></span><b>45 €</b></a></li><li><a href="#paketi"><span>Vroči Berti</span><span class="pike"></span><b>35 €</b></a></li><li><a href="#paketi"><span>Brincl</span><span class="pike"></span><b>30 €</b></a></li><li><a href="#paketi"><span>Mojca</span><span class="pike"></span><b>25 €</b></a></li><li><a href="#paketi"><span>Bedančeva pašta</span><span class="pike"></span><b>20 €</b></a></li></ul>
       </div>
     </div>
   </div>
