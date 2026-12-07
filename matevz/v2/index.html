@@ -7,13 +7,13 @@
 <title>Praznični paketi s kmetije Pr' Matevž, Reteče</title>
 <meta name="description" content="Pet prazničnih darilnih paketov z domačim sirom, maslom in medom iz Reteč pri Škofji Loki. Od 20 do 45 €, prevzem na kmetiji ali dostava.">
 <link rel="icon" href="../img/logo.webp">
-<meta name="theme-color" content="#4a8f2c">
+<meta name="theme-color" content="#2a3f2a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 /* tokens: travnik (blagovna zelena), temna (crnilo), mleko (podlaga), kraft (etikete), maslo (samo CTA) */
 :root{
-  --travnik:#4a8f2c; --travnik-t:#3c7723; --temna:#1d3516; --mleko:#fdfcf8; --pergamen:#f2eee3;
+  --travnik:#4f6f43; --travnik-t:#3b5733; --temna:#1d3516; --mleko:#fdfcf8; --pergamen:#f2eee3;
   --kraft:#cfa978; --kraft-t:#a5824f; --maslo:#f5c948; --maslo-t:#e2b42c;
   --besedilo:#1d3516; --siv1:#4e5c46; --siv2:#7c8774; --crta:rgba(29,53,22,.12);
   --r-s:6px; --r-m:10px; --r-l:18px;
@@ -42,8 +42,8 @@ h2{font-size:clamp(2.2rem,1.4rem + 3vw,3.9rem)}
 .mirno{font-size:.88rem;color:var(--siv2)}
 
 /* HERO */
-.hero{background:var(--travnik);color:#fff;position:relative;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 50%,rgba(255,255,255,.09),transparent 70%);z-index:-1}
+.hero{background:linear-gradient(165deg,#344d33 0%,#2a3f2a 55%,#233522 100%);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 50%,rgba(226,201,140,.07),transparent 70%);z-index:-1}
 .vrh{display:flex;align-items:center;justify-content:space-between;height:76px}
 .znak{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
 .znak img{width:46px;height:46px;border-radius:var(--r-m);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
@@ -60,7 +60,7 @@ h2{font-size:clamp(2.2rem,1.4rem + 3vw,3.9rem)}
 .hero .pod{font-size:clamp(1.08rem,1rem + .35vw,1.27rem);color:rgba(255,255,255,.88);max-width:40ch;margin-top:1.4rem}
 .akcija{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
 .akcija .mirno{color:rgba(255,255,255,.78)}
-.zaupanje{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.22);font-size:.93rem;color:rgba(255,255,255,.85)}
+.zaupanje{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid rgba(226,201,140,.25);font-size:.93rem;color:rgba(255,255,255,.85)}
 .zaupanje div{display:flex;align-items:center;gap:.6rem}
 .zaupanje svg{flex:none}
 .zaupanje b{color:#fff}
