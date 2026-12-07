@@ -14,7 +14,7 @@
 /* tokens: travnik (blagovna zelena), temna (crnilo), mleko (podlaga), kraft (etikete), maslo (samo CTA) */
 :root{
   --travnik:#4f6f43; --travnik-t:#3b5733; --temna:#1d3516; --mleko:#fdfcf8; --pergamen:#f2eee3;
-  --kraft:#cfa978; --kraft-t:#a5824f; --maslo:#f5c948; --maslo-t:#e2b42c;
+  --kraft:#cfa978; --kraft-t:#a5824f; --maslo:#e4c271; --maslo-t:#c9a552;
   --besedilo:#1d3516; --siv1:#4e5c46; --siv2:#7c8774; --crta:rgba(29,53,22,.12);
   --r-s:6px; --r-m:10px; --r-l:18px;
   --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif; --roka:"Caveat",cursive;
@@ -33,9 +33,9 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.025em;line-hei
 h2{font-size:clamp(2.2rem,1.4rem + 3vw,3.9rem)}
 
 /* CTA: edina maslena barva na strani */
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:0 1.8rem;border-radius:var(--r-m);border:0;cursor:pointer;background:var(--maslo);color:var(--temna);font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 2px 0 var(--maslo-t),0 14px 30px -16px rgba(29,53,22,.6);transition:transform .2s var(--spring),box-shadow .2s var(--out)}
-.cta:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--maslo-t),0 18px 34px -16px rgba(29,53,22,.6)}
-.cta:active{transform:translateY(1px);box-shadow:0 1px 0 var(--maslo-t);transition-duration:.08s}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:0 1.8rem;border-radius:var(--r-m);border:0;cursor:pointer;background:var(--maslo);color:var(--temna);font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:inset 0 -2px 0 var(--maslo-t),0 10px 24px -18px rgba(0,0,0,.55);transition:transform .4s var(--spring),background .2s ease}
+.cta:hover{transform:translateY(-2px) scale(1.02);background:#ebcc80}
+.cta:active{transform:scale(.98);transition-duration:.1s}
 .gumb{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:0 1rem;border-radius:var(--r-m);border:1.5px solid var(--travnik);background:transparent;color:var(--travnik-t);font-weight:700;font-size:.93rem;cursor:pointer;transition:background .15s,color .15s,transform .2s var(--spring)}
 .gumb:hover{background:var(--travnik);color:#fff}
 .gumb:active{transform:scale(.96)}
@@ -46,28 +46,28 @@ h2{font-size:clamp(2.2rem,1.4rem + 3vw,3.9rem)}
 .hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 50%,rgba(226,201,140,.07),transparent 70%);z-index:-1}
 .vrh{display:flex;align-items:center;justify-content:space-between;height:76px}
 .znak{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
-.znak img{width:46px;height:46px;border-radius:var(--r-m);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-.znak b{font-family:var(--head);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
-.kosara{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .7rem 0 1rem;border-radius:var(--r-m);background:rgba(255,255,255,.14);color:#fff;font-weight:700;text-decoration:none;font-size:.95rem;transition:background .15s}
-.kosara:hover{background:rgba(255,255,255,.22)}
+.znak img{width:46px;height:46px;border-radius:var(--r-m);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.znak b{font-family:var(--head);font-weight:600;color:rgba(255,255,255,.92);font-size:1.25rem;letter-spacing:-.02em}
+.kosara{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .7rem 0 1rem;border-radius:var(--r-m);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.9);font-weight:700;text-decoration:none;font-size:.95rem;transition:background .15s}
+.kosara:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
 .kosara i{font-style:normal;display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:var(--r-s);background:var(--maslo);color:var(--temna);font-size:.82rem;padding:0 .35rem}
 .bump{animation:bump .45s var(--spring)}
 @keyframes bump{35%{transform:scale(1.3) rotate(-6deg)}}
-.hero-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2rem,6vw,4.5rem) 0 clamp(3.5rem,7vw,6rem)}
-.hero h1{font-size:clamp(2.5rem,.9rem + 3.9vw,4.7rem)}
+.hero-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(4.5rem,9vw,8rem)}
+.hero h1{font-size:clamp(2.5rem,.9rem + 3.9vw,4.7rem);font-weight:600;letter-spacing:-.03em;color:rgba(255,255,255,.95)}
 .hero h1 .v{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .v span{display:block}
-.hero .pod{font-size:clamp(1.08rem,1rem + .35vw,1.27rem);color:rgba(255,255,255,.88);max-width:40ch;margin-top:1.4rem}
+.hero .pod{font-size:clamp(1.08rem,1rem + .35vw,1.27rem);color:rgba(255,255,255,.66);line-height:1.75;max-width:40ch;margin-top:1.4rem}
 .akcija{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
-.akcija .mirno{color:rgba(255,255,255,.78)}
-.zaupanje{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid rgba(226,201,140,.25);font-size:.93rem;color:rgba(255,255,255,.85)}
+.akcija .mirno{color:rgba(255,255,255,.45)}
+.zaupanje{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid rgba(226,201,140,.25);font-size:.93rem;color:rgba(255,255,255,.55)}
 .zaupanje div{display:flex;align-items:center;gap:.6rem}
 .zaupanje svg{flex:none}
-.zaupanje b{color:#fff}
+.zaupanje b{color:rgba(255,255,255,.9);font-weight:600}
 
 /* pahljaca paketov */
 .pahljaca{position:relative;height:clamp(340px,34vw,460px)}
-.listek{position:absolute;width:62%;background:var(--mleko);border-radius:var(--r-l);padding:10px 10px 0;box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+.listek{position:absolute;width:62%;background:#f7f4ec;border-radius:var(--r-l);padding:9px 9px 0;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
 .listek img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .listek p{font-family:var(--roka);font-size:1.55rem;color:var(--temna);padding:.2rem .3rem .45rem;line-height:1.2}
 .listek:nth-child(1){left:0;top:10%;transform:rotate(-8deg);z-index:1}
