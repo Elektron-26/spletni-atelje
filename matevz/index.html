@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Praznični darilni paketi · Kmetija Pr' Matevž, Reteče</title>
+<meta name="description" content="Pet prazničnih darilnih paketov z domačimi siri, maslom, jogurti in dobrotami s kmetije Pr' Matevž. Naročite prevzem v Retečah pri Škofji Loki ali dostavo.">
+<link rel="icon" href="img/logo.webp">
+<meta name="theme-color" content="#fbf5e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --krema:#fbf5e8; --krema2:#f3ead6; --bela:#fffdf7;
+  --trava:#4c8a2b; --trava-t:#2f5a1a; --trava-s:#e4eed6;
+  --rdeca:#b5322b; --rdeca-s:#f6dcd8; --zlato:#d9a441;
+  --crnilo:#26301c; --siva:#5f6653; --crta:rgba(38,48,28,.14);
+  --serif:"Young Serif",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --gut:clamp(18px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--krema);color:var(--crnilo);font:400 clamp(1rem,.96rem + .2vw,1.08rem)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--zlato);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,1.4rem + 2.8vw,3.6rem)}
+.lbl{font-size:.85rem;font-weight:700;color:var(--trava)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:0 1.5rem;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:1rem;text-decoration:none;background:var(--rdeca);color:#fff;box-shadow:0 12px 26px -14px rgba(181,50,43,.9);transition:transform .35s var(--spring),background .2s}
+.btn:hover{transform:translateY(-2px);background:#a02a24}
+.btn:active{transform:scale(.97)}
+.btn.zelen{background:var(--trava);box-shadow:0 12px 26px -14px rgba(76,138,43,.9)}
+.btn.zelen:hover{background:var(--trava-t)}
+.btn.obroba{background:transparent;color:var(--trava-t);border:2px solid var(--trava);box-shadow:none}
+.tlink{font-weight:600;color:var(--trava-t);text-decoration:none;border-bottom:2px solid var(--trava-s)}
+.tlink:hover{border-color:var(--trava)}
+
+/* glava */
+.demo{background:var(--trava-t);color:#eef3e4;text-align:center;font-size:.8rem;padding:7px 12px}
+.demo a{color:#f3d58d}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--krema) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.on{border-color:var(--crta)}
+.hd{display:flex;align-items:center;gap:1.5rem;height:70px}
+.znak{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.znak img{width:44px;height:44px;border-radius:12px}
+.znak b{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1}
+.znak small{display:block;font-size:.72rem;color:var(--siva);font-family:var(--sans);margin-top:3px}
+.hd nav{display:flex;gap:1.6rem;margin-left:auto;font-size:.95rem;font-weight:500}
+.hd nav a{text-decoration:none;color:var(--siva)}
+.hd nav a:hover{color:var(--crnilo)}
+.kosara{position:relative;display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:999px;background:var(--trava);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none}
+.kosara i{font-style:normal;display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;border-radius:999px;background:#fff;color:var(--trava-t);font-size:.75rem;padding:0 .3rem}
+.bump{animation:bump .5s var(--spring)}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* hero */
+.hero{padding:clamp(2.2rem,5vw,4.5rem) 0 clamp(3rem,6vw,5rem);position:relative;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2.9rem,1.2rem + 5vw,5.4rem);margin:1rem 0 1.3rem}
+.hero h1 em{font-style:normal;color:var(--rdeca)}
+.hero .lede{font-size:clamp(1.08rem,1rem + .35vw,1.25rem);color:var(--siva);max-width:36ch}
+.akcije{display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center;margin-top:2rem}
+.dejstva{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
+.dejstva span{font-size:.88rem;font-weight:600;padding:.45rem .85rem;border-radius:999px;background:var(--bela);border:1px solid var(--crta)}
+.plakat{position:relative;justify-self:center;width:min(100%,460px)}
+.plakat .k{border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(38,48,28,.55);transform:rotate(2deg);background:var(--krema2)}
+.plakat .k img{width:100%;height:auto}
+.plakat .pec{position:absolute;left:-22px;bottom:34px;background:var(--bela);border-radius:16px;padding:.85rem 1rem;box-shadow:0 18px 40px -22px rgba(38,48,28,.6);font-size:.88rem;max-width:15rem;transform:rotate(-3deg)}
+.plakat .pec b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.15;color:var(--trava-t)}
+.snezinke{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snezinke i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(38,48,28,.05);opacity:.9;animation:pada linear infinite}
+@keyframes pada{to{transform:translate3d(var(--x,20px),110vh,0)}}
+
+/* paketi */
+.paketi{background:var(--bela);border-block:1px solid var(--crta);padding:clamp(4rem,8vw,6.5rem) 0}
+.paketi-g{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.glava-s{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem}
+.glava-s>div{flex:1 1 auto}
+.glava-s p{flex:0 1 32ch;color:var(--siva)}
+.mreza{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.paket{display:flex;flex-direction:column;background:var(--krema);border:1px solid var(--crta);border-radius:20px;overflow:hidden;transition:transform .4s var(--spring),box-shadow .3s,border-color .3s}
+.paket:hover{transform:translateY(-3px);box-shadow:0 26px 50px -34px rgba(38,48,28,.6)}
+.paket.izbran{border-color:var(--trava);box-shadow:0 0 0 2px var(--trava) inset}
+.paket .foto{position:relative;aspect-ratio:16/8;overflow:hidden;background:var(--krema2)}
+.paket .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 1s var(--ease)}
+.paket:hover .foto img{transform:scale(1.12)}
+.cena{position:absolute;right:12px;top:12px;background:var(--trava);color:#fff;font-family:var(--serif);font-size:1.35rem;line-height:1;padding:.5rem .75rem .45rem;border-radius:12px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.paket .tel{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.paket h3{font-size:1.55rem}
+.paket .za{font-size:.92rem;color:var(--siva);margin:.25rem 0 .7rem}
+.paket ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.paket li{font-size:.8rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;background:var(--bela);border:1px solid var(--crta)}
+.dodaj{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.dodaj .btn{min-height:44px;padding:0 1.1rem;font-size:.92rem}
+.stevec{display:none;align-items:center;border-radius:999px;background:var(--trava-s);overflow:hidden}
+.stevec button{width:44px;height:44px;border:0;background:none;font-size:1.3rem;font-weight:700;color:var(--trava-t);cursor:pointer}
+.stevec output{min-width:2.2rem;text-align:center;font-weight:700}
+.paket.izbran .stevec{display:flex}
+.paket.izbran .dodaj .btn{display:none}
+.paket.posebni{background:var(--trava-s);border-style:dashed;border-color:var(--trava)}
+.paket.posebni .tel{justify-content:center;gap:.6rem;padding:1.6rem 1.4rem}
+.paket.posebni p{color:var(--siva);font-size:.95rem}
+
+.voz{position:sticky;top:90px;background:var(--krema);border:1px solid var(--crta);border-radius:22px;padding:1.4rem}
+.voz h3{font-size:1.6rem;display:flex;align-items:center;gap:.6rem}
+.voz .prazno{color:var(--siva);font-size:.93rem;margin:.5rem 0 .2rem}
+.voz ul{list-style:none;margin:.8rem 0}
+.voz li{display:flex;justify-content:space-between;gap:.8rem;padding:.5rem 0;border-bottom:1px dashed var(--crta);font-size:.95rem}
+.voz .sk{display:flex;justify-content:space-between;align-items:baseline;margin:.9rem 0 1.1rem}
+.voz .sk b{font-family:var(--serif);font-weight:400;font-size:2.2rem}
+.voz .btn{width:100%}
+.voz .op{font-size:.8rem;color:var(--siva);text-align:center;margin-top:.7rem}
+
+/* kako */
+.kako{padding:clamp(4rem,8vw,6.5rem) 0}
+.koraki{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.4rem}
+.korak{background:var(--bela);border:1px solid var(--crta);border-radius:20px;padding:1.5rem}
+.korak .st{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rdeca-s);color:var(--rdeca);font-family:var(--serif);font-size:1.3rem;margin-bottom:1rem}
+.korak h3{font-family:var(--sans);font-weight:700;font-size:1.08rem;letter-spacing:0;margin-bottom:.35rem}
+.korak p{color:var(--siva);font-size:.96rem}
+.prevzem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.1rem;margin-top:1.1rem}
+.kartica{background:var(--trava-t);color:#eef3e4;border-radius:20px;padding:1.6rem}
+.kartica h3{font-size:1.6rem;color:#fff;margin-bottom:.8rem}
+.ure{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;font-size:.98rem}
+.ure b{font-weight:600;color:#fff}
+.kartica.svetla{background:var(--rdeca-s);color:var(--crnilo)}
+.kartica.svetla h3{color:var(--rdeca)}
+.kartica p{font-size:.98rem}
+
+/* o nas */
+.onas{background:var(--krema2);padding:clamp(4rem,8vw,6.5rem) 0}
+.onas-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.fotki{display:grid;grid-template-columns:1.25fr 1fr;gap:.9rem;align-items:end}
+.fotki figure{border-radius:20px;overflow:hidden;background:var(--krema)}
+.fotki figure:first-child{aspect-ratio:3/4}
+.fotki figure:last-child{aspect-ratio:3/4;margin-bottom:-2.5rem}
+.fotki img{width:100%;height:100%;object-fit:cover}
+.onas .citat{font-family:var(--serif);font-size:clamp(1.5rem,1.1rem + 1.4vw,2.2rem);line-height:1.25;margin:1.2rem 0 1.2rem}
+.onas p{color:var(--siva);max-width:52ch}
+.medalja{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.6rem;background:var(--bela);border-radius:999px;padding:.5rem 1rem .5rem .5rem;font-weight:600;font-size:.92rem}
+.medalja span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--zlato);color:#fff;font-family:var(--serif)}
+
+/* narocilo */
+.nar{padding:clamp(4rem,8vw,6.5rem) 0}
+.nar-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem)}
+.nar .uvod p{color:var(--siva);margin-top:1rem;max-width:32ch}
+.nar .kontakt{margin-top:1.8rem;display:grid;gap:.5rem;font-weight:600}
+.nar .kontakt a{text-decoration:none;color:var(--trava-t)}
+form{background:var(--bela);border:1px solid var(--crta);border-radius:24px;padding:clamp(1.3rem,3vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem}
+.povz{grid-column:1/-1;background:var(--trava-s);border-radius:14px;padding:.9rem 1.1rem;font-size:.95rem}
+.povz b{color:var(--trava-t)}
+.f{display:flex;flex-direction:column;gap:.35rem}
+.f.cela{grid-column:1/-1}
+.f label{font-size:.85rem;font-weight:600;color:var(--siva)}
+.f input,.f textarea,.f select{font:inherit;color:var(--crnilo);background:var(--krema);border:1.5px solid var(--crta);border-radius:12px;padding:.75rem .9rem;outline:none;transition:border-color .2s,background .2s}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--trava);background:#fff}
+.f textarea{min-height:5rem;resize:vertical}
+.izbira{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.izbira label{display:flex;gap:.7rem;align-items:flex-start;border:1.5px solid var(--crta);border-radius:14px;padding:.85rem 1rem;cursor:pointer;background:var(--krema);transition:border-color .2s,background .2s}
+.izbira input{accent-color:var(--trava);margin-top:.25rem}
+.izbira b{display:block}
+.izbira small{color:var(--siva);font-size:.85rem}
+.izbira label:has(input:checked){border-color:var(--trava);background:var(--trava-s)}
+.dostava-polja{grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:1rem 1.1rem}
+.dostava-polja.on{display:grid}
+form .btn{grid-column:1/-1;justify-self:start}
+.ok{grid-column:1/-1;display:none;background:var(--trava-s);border-radius:14px;padding:1rem 1.1rem;font-weight:600;color:var(--trava-t)}
+
+footer{background:var(--trava-t);color:#d9e4cc;padding:3.2rem 0 6.5rem;font-size:.93rem}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
+.ft b{font-family:var(--serif);font-weight:400;font-size:1.6rem;color:#fff;display:block;margin-bottom:.4rem}
+.ft a{color:#fff;text-decoration:none}
+.pv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;background:var(--crnilo);color:var(--krema);font-size:.76rem;padding:.45rem .9rem;border-radius:999px;white-space:nowrap}
+.pv a{color:#f3d58d}
+.dok{display:none}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hd nav{display:none}
+  .hd .kosara{margin-left:auto}
+  .hero-g,.paketi-g,.onas-g,.nar-g{grid-template-columns:1fr}
+  .plakat{order:-1;width:min(86%,380px)}
+  .voz{position:static}
+  .fotki figure:last-child{margin-bottom:0}
+}
+@media (max-width:640px){
+  .mreza,.koraki,.prevzem,.izbira,form,.dostava-polja{grid-template-columns:1fr}
+  .glava-s{flex-direction:column;align-items:flex-start;gap:.8rem}
+  .znak small{display:none}
+  .plakat .pec{left:-8px;bottom:18px;font-size:.8rem}
+  .pv{bottom:auto;top:78px;font-size:.7rem;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+  .dok{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:55;align-items:center;justify-content:space-between;gap:.8rem;background:var(--crnilo);color:#fff;border-radius:16px;padding:.55rem .55rem .55rem 1rem;box-shadow:0 16px 40px -14px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .45s var(--ease)}
+  .dok.on{transform:none}
+  .dok span{font-size:.88rem;line-height:1.25}
+  .dok b{font-family:var(--serif);font-weight:400;font-size:1.25rem}
+  .dok .btn{min-height:44px;padding:0 1.1rem;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Predogled</b> · brezplačen osnutek, pripravil <a href="https://spletniatelje.si">Spletni Atelje</a></div>
+
+<header id="glava">
+  <div class="w hd">
+    <a class="znak" href="#"><img src="img/logo.webp" alt=""><span><b>Kmetija Pr' Matevž</b><small>Reteče pri Škofji Loki</small></span></a>
+    <nav><a href="#paketi">Darilni paketi</a><a href="#kako">Prevzem in dostava</a><a href="#onas">O nas</a></nav>
+    <a class="kosara" href="#narocilo">Košarica <i id="znacka">0</i></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="snezinke" id="sneg" aria-hidden="true"></div>
+  <div class="w hero-g">
+    <div>
+      <span class="lbl rv">Praznični darilni paketi 2026</span>
+      <h1 class="rv">Podarite kos <em>domače kmetije.</em></h1>
+      <p class="lede rv">Pet paketov z našimi siri, maslom in jogurti ter dobrotami sosednjih kmetij. Izberete paket, mi ga pripravimo za prevzem v Retečah ali za dostavo.</p>
+      <div class="akcije rv">
+        <a class="btn" href="#paketi">Izberi darilni paket</a>
+        <a class="tlink" href="#posebni">Ali naj ga sestavimo po vaših željah?</a>
+      </div>
+      <div class="dejstva rv"><span>od 20 €</span><span>siri iz naše sirarne</span><span>prevzem ali dostava</span></div>
+    </div>
+    <div class="plakat rv">
+      <div class="k"><img src="img/kajla-plakat.webp" alt="Darilni paket Kekčeva kajla s štirimi domačimi siri in leseno dil'co za sir" width="1000" height="1093"></div>
+      <div class="pec"><b>Lesena dil'ca</b>ostane še dolgo po tem, ko sira zmanjka.</div>
+    </div>
+  </div>
+</section>
+
+<section class="paketi" id="paketi">
+  <div class="w paketi-g">
+    <div>
+      <div class="glava-s">
+        <div><span class="lbl">Darilni paketi</span><h2 style="margin-top:.6rem">Za vsak okus en paket.</h2></div>
+        <p>Dodajte paket v košarico. Lahko jih izberete več, recimo za sodelavce ali celo družino.</p>
+      </div>
+      <div class="mreza" id="mreza"></div>
+    </div>
+    <aside class="voz" aria-live="polite">
+      <h3>Vaša košarica</h3>
+      <p class="prazno" id="prazno">Še prazna. Dodajte paket na levi.</p>
+      <ul id="seznam"></ul>
+      <div class="sk"><span>Skupaj</span><b id="skupaj">0 €</b></div>
+      <a class="btn zelen" href="#narocilo">Nadaljuj na naročilo</a>
+      <p class="op">Plačate ob prevzemu ali dostavi.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="kako" id="kako">
+  <div class="w">
+    <span class="lbl">Kako poteka</span>
+    <h2 style="margin-top:.6rem;max-width:16ch">Naročite danes, podarite za praznike.</h2>
+    <div class="koraki">
+      <div class="korak rv"><span class="st">1</span><h3>Izberete pakete</h3><p>Na tej strani, v nekaj minutah. Brez registracije.</p></div>
+      <div class="korak rv"><span class="st">2</span><h3>Potrdimo naročilo</h3><p>Pokličemo ali odpišemo vam in se dogovorimo za dan prevzema ali dostave.</p></div>
+      <div class="korak rv"><span class="st">3</span><h3>Paket je pripravljen</h3><p>Sveže sestavljen, zavit za darilo. Plačate ob prevzemu.</p></div>
+    </div>
+    <div class="prevzem">
+      <div class="kartica rv">
+        <h3>Prevzem na kmetiji</h3>
+        <p style="margin-bottom:1rem">Domača trgovinica, Reteče 27b, 4220 Škofja Loka</p>
+        <div class="ure"><b>pon in tor</b><span>9.00–12.00</span><b>sre do pet</b><span>9.00–17.00</span><b>sobota</b><span>9.00–15.00</span><b>nedelja</b><span>zaprto</span></div>
+      </div>
+      <div class="kartica svetla rv">
+        <h3>Dostava na dom</h3>
+        <p>Paket vam lahko pripeljemo tudi domov ali ga pošljemo nekomu, ki ga želite obdarovati. Območje in ceno dostave se dogovorimo ob potrditvi naročila.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="onas" id="onas">
+  <div class="w onas-g">
+    <div class="fotki rv">
+      <figure><img src="img/druzina.webp" alt="Eva in Matevž z otrokoma v hlevu na kmetiji" loading="lazy"></figure>
+      <figure><img src="img/sirar.webp" alt="Matevž v sirarni vleče domačo mocarelo" loading="lazy"></figure>
+    </div>
+    <div class="rv">
+      <span class="lbl">O nas</span>
+      <p class="citat">Sva Eva in Matevž. Z Matevževima staršema kmetujemo v Retečah pri Škofji Loki.</p>
+      <p>Govedorejo imamo že tri generacije, leta 2019 pa sva začela mleko tudi sama predelovati. Iz njega nastanejo mocarela, sir Rihtar, Berti, frutke, jogurti in maslo, ki jih najdete v paketih. Večino izdelkov prodajamo v steklenih kozarcih, ki jih lahko vrnete.</p>
+      <div class="medalja"><span>1.</span>Zlata mocarela</div>
+    </div>
+  </div>
+</section>
+
+<section class="nar" id="narocilo">
+  <div class="w nar-g">
+    <div class="uvod">
+      <span class="lbl">Naročilo</span>
+      <h2 style="margin-top:.6rem">Komu boste polepšali praznike?</h2>
+      <p>Izpolnite obrazec in v enem dnevu vas pokličemo ali vam odpišemo. Raje pokličete sami? Tudi prav.</p>
+      <div class="kontakt">
+        <a href="tel:+38640289686">Eva · 040 289 686</a>
+        <a href="tel:+38631824240">Matevž · 031 824 240</a>
+        <a href="mailto:kmetijaprmatevz@gmail.com">kmetijaprmatevz@gmail.com</a>
+      </div>
+    </div>
+    <form id="obrazec">
+      <div class="povz" id="povz">Košarica je še prazna. <a href="#paketi">Izberite paket</a>.</div>
+      <div class="izbira">
+        <label><input type="radio" name="nacin" value="Prevzem na kmetiji" checked><span><b>Prevzem na kmetiji</b><small>Reteče 27b, v času odprtja</small></span></label>
+        <label><input type="radio" name="nacin" value="Dostava"><span><b>Dostava</b><small>na vaš ali obdarovančev naslov</small></span></label>
+      </div>
+      <div class="f"><label for="ime">Ime in priimek</label><input id="ime" required autocomplete="name"></div>
+      <div class="f"><label for="tel">Telefon</label><input id="tel" type="tel" required autocomplete="tel"></div>
+      <div class="f"><label for="mail">E-pošta</label><input id="mail" type="email" autocomplete="email"></div>
+      <div class="f"><label for="dan">Kdaj ga potrebujete?</label><select id="dan"></select></div>
+      <div class="dostava-polja" id="dostava">
+        <div class="f cela"><label for="naslov">Naslov za dostavo</label><input id="naslov" autocomplete="street-address"></div>
+        <div class="f"><label for="kraj">Kraj</label><input id="kraj" autocomplete="address-level2"></div>
+        <div class="f"><label for="prejemnik">Prejemnik, če ni naročnik</label><input id="prejemnik"></div>
+      </div>
+      <div class="f cela"><label for="opomba">Želje ali voščilo za kartico (ni obvezno)</label><textarea id="opomba" placeholder="npr. brez kozjega sira, ali: Vesele praznike, mami!"></textarea></div>
+      <button class="btn" type="submit">Pošlji naročilo</button>
+      <p class="ok" id="ok">Hvala! Odpira se vaš e-poštni program z izpolnjenim naročilom. Oglasimo se v enem dnevu.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w ft">
+    <div><b>Kmetija Pr' Matevž</b>Reteče 27b, 4220 Škofja Loka<br>Družinska kmetija Eve in Matevža</div>
+    <div><a href="tel:+38640289686">040 289 686</a> (Eva)<br><a href="tel:+38631824240">031 824 240</a> (Matevž)<br><a href="mailto:kmetijaprmatevz@gmail.com">kmetijaprmatevz@gmail.com</a></div>
+    <div><a href="https://www.instagram.com/kmetijaprmatevz/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</footer>
+
+<div class="dok" id="dok"><span id="dokt">Košarica je prazna</span><a class="btn" href="#narocilo">Naroči</a></div>
+<div class="pv">Predogled · <a href="https://spletniatelje.si">Spletni Atelje</a> · dostava je primer, ostalo z vašega Instagrama</div>
+
+<script>
+const P=[
+ {id:'mojca',ime:'Mojca',cena:25,za:'Za ljubitelje preprostih domačih dobrot.',v:['maslo','marmelada','jogurt','hlebček sira Mojca','dve frutki'],slika:'paket-mojca'},
+ {id:'kajla',ime:'Kekčeva kajla',cena:45,za:'Ker dobrega sira ni nikoli preveč.',v:['sir Rihtar','sir Kžu','sir gaudi','sir Berti','lesena dil\'ca za sir'],slika:'paket-kajla'},
+ {id:'brincl',ime:'Brincl',cena:30,za:'Malo sladkega, malo mlečnega in nekaj za nazdravit.',v:['maslo','med','skuta','jogurt','kisla smetana','liker po izbiri'],slika:'paket-brincl'},
+ {id:'pasta',ime:'Bedančeva pašta',cena:20,za:'Skoraj vse za eno dobro kosilo.',v:['domača mocarela','sir Rihtar','paradižnikova mezga','testenine'],slika:'paket-pasta'},
+ {id:'berti',ime:'Vroči Berti',cena:35,za:'Za večere, ko se nikamor ne mudi.',v:['camembert Berti','hrustljavi Hrustki','med'],slika:'paket-berti'}
+];
+const Q={};
+const $=id=>document.getElementById(id);
+$('mreza').innerHTML=P.map(p=>`<article class="paket rv" data-id="${p.id}"><div class="foto"><img src="img/${p.slika}.webp" alt="Paket ${p.ime}" loading="lazy"><span class="cena">${p.cena} €</span></div><div class="tel"><h3>${p.ime}</h3><p class="za">${p.za}</p><ul>${p.v.map(x=>`<li>${x}</li>`).join('')}</ul><div class="dodaj"><button class="btn zelen" type="button" data-d="1">Dodaj v košarico</button><div class="stevec"><button type="button" data-d="-1" aria-label="Odstrani en paket ${p.ime}">−</button><output>0</output><button type="button" data-d="1" aria-label="Dodaj še en paket ${p.ime}">+</button></div></div></div></article>`).join('')+
+`<article class="paket posebni rv" id="posebni"><div class="tel"><h3>Po vaših željah</h3><p>Med paketi ni čisto pravega? Napišite nam, kaj bi radi, in ga sestavimo. Paketu lahko tudi kaj dodamo.</p><a class="btn obroba" href="#narocilo" id="poZelji">Napišite želje</a></div></article>`;
+$('mreza').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const k=b.closest('.paket');const id=k.dataset.id;Q[id]=Math.max(0,(Q[id]||0)+(+b.dataset.d));k.classList.toggle('izbran',Q[id]>0);k.querySelector('output').textContent=Q[id];osvezi()});
+$('poZelji').addEventListener('click',()=>{setTimeout(()=>$('opomba').focus(),500);$('opomba').placeholder='npr. paket z mocarelo in maslom za 30 €'});
+const eur=v=>v+' €';
+function osvezi(){
+ const it=P.filter(p=>Q[p.id]>0);const n=it.reduce((s,p)=>s+Q[p.id],0);const sk=it.reduce((s,p)=>s+Q[p.id]*p.cena,0);
+ $('seznam').innerHTML=it.map(p=>`<li><span>${Q[p.id]}× ${p.ime}</span><span>${eur(Q[p.id]*p.cena)}</span></li>`).join('');
+ $('prazno').style.display=it.length?'none':'';$('skupaj').textContent=eur(sk);
+ const z=$('znacka');z.textContent=n;z.classList.remove('bump');void z.offsetWidth;z.classList.add('bump');
+ $('povz').innerHTML=it.length?`<b>V košarici:</b> ${it.map(p=>Q[p.id]+'× '+p.ime).join(', ')} · skupaj <b>${eur(sk)}</b>`:'Košarica je še prazna. <a href="#paketi">Izberite paket</a> ali spodaj napišite svoje želje.';
+ $('dokt').innerHTML=it.length?`${n} ${n===1?'paket':n===2?'paketa':n<5?'paketi':'paketov'}<br><b>${eur(sk)}</b>`:'Košarica je prazna';
+}
+osvezi();
+// dnevi do bozica
+(()=>{const s=$('dan');const o=['Čim prej'];const d=new Date();const ime=['ned','pon','tor','sre','čet','pet','sob'];for(let i=1;i<=24;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===0)continue;if(x.getMonth()===11&&x.getDate()>24)break;o.push(`${ime[x.getDay()]}, ${x.getDate()}. ${x.getMonth()+1}.`)}s.innerHTML=o.map(v=>`<option>${v}</option>`).join('')})();
+document.querySelectorAll('input[name=nacin]').forEach(r=>r.addEventListener('change',()=>{const dost=document.querySelector('input[name=nacin]:checked').value==='Dostava';$('dostava').classList.toggle('on',dost);$('naslov').required=dost;$('kraj').required=dost}));
+$('obrazec').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value;const nacin=document.querySelector('input[name=nacin]:checked').value;const it=P.filter(p=>Q[p.id]>0);const sk=it.reduce((s,p)=>s+Q[p.id]*p.cena,0);
+ const body=`NAROČILO DARILNIH PAKETOV\n\n${it.length?it.map(p=>`${Q[p.id]}× ${p.ime} (${p.cena} €)`).join('\n')+`\nSkupaj: ${sk} €`:'(paket po željah)'}\n\nNačin: ${nacin}\nKdaj: ${v('dan')}\n${nacin==='Dostava'?`Naslov: ${v('naslov')}, ${v('kraj')}\nPrejemnik: ${v('prejemnik')||'naročnik'}\n`:''}\nIme: ${v('ime')}\nTelefon: ${v('tel')}\nE-pošta: ${v('mail')}\n\nŽelje / voščilo: ${v('opomba')}`;
+ $('ok').style.display='block';location.href='mailto:kmetijaprmatevz@gmail.com?subject='+encodeURIComponent('Naročilo darilnega paketa')+'&body='+encodeURIComponent(body)});
+// glava, dok, pojavljanje
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.hero')?i*.08:0)+'s';io.observe(el)});
+addEventListener('scroll',()=>{$('glava').classList.toggle('on',scrollY>10);const pk=$('paketi').getBoundingClientRect(),nr=$('narocilo').getBoundingClientRect();$('dok').classList.toggle('on',pk.top<innerHeight*.4&&nr.top>innerHeight*.8)},{passive:true});
+// sneg
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const s=$('sneg');for(let i=0;i<26;i++){const f=document.createElement('i');const sz=3+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*18}s;--x:${(Math.random()*60-30)}px;opacity:${.5+Math.random()*.5}`;s.appendChild(f)}}
+</script>
+</body>
+</html>
