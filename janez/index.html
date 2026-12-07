@@ -121,7 +121,7 @@ header.scrolled{border-color:var(--line)}
 .days button[aria-pressed="true"]{background:var(--leaf-d);border-color:var(--leaf-d);color:var(--paper)}
 
 .sum{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.6rem 1.4rem}
-.crate{width:100%;height:auto;display:block;margin:-.3rem 0 .6rem}
+.crate{width:100%;height:auto;display:block;margin:-.3rem auto .6rem;mix-blend-mode:multiply;transition:width .45s cubic-bezier(.34,1.56,.64,1)}
 .crate .veg{transform-box:fill-box;transform-origin:50% 100%}
 .sum h3{font-size:2rem;margin-bottom:.15rem}
 .sum .meta{color:var(--ink-2);font-size:.93rem}
@@ -343,16 +343,7 @@ footer{padding:3.5rem 0 6rem;font-size:.92rem;color:var(--ink-2)}
       </div>
 
       <aside class="sum" aria-live="polite">
-        <svg class="crate" id="crate" viewBox="0 0 400 230" role="img" aria-label="Gajbica zelenjave">
-          <g id="vegs"></g>
-          <g>
-            <path d="M40 112h320l-14 104a10 10 0 0 1-10 8H64a10 10 0 0 1-10-8z" fill="#b98a5c"/>
-            <path d="M40 112h320v16H40z" fill="#a37548"/>
-            <path d="M48 150h304M51 184h298" stroke="#8d6239" stroke-width="3"/>
-            <path d="M40 112h320l-2 12H42z" fill="#c99a69"/>
-            <rect x="170" y="134" width="60" height="12" rx="6" fill="#6e4a2a"/>
-          </g>
-        </svg>
+        <img class="crate" id="crate" src="img/zabojcek.webp" alt="Lesena gajbica s pridelki s kmetije" width="564" height="300">
         <h3 id="sName">Srednja gajbica</h3>
         <p class="meta" id="sMeta">za 3 do 4 osebe · okrog 7 kg</p>
         <dl>
@@ -403,7 +394,7 @@ footer{padding:3.5rem 0 6rem;font-size:.92rem;color:var(--ink-2)}
 
 <section class="faq">
   <div class="wrap faq-grid">
-    <div><span class="lbl">Vprašanja</span><h2>Še kaj vas zanima?</h2></div>
+    <div><h2>Vprašanja</h2></div>
     <div>
       <details><summary>Kaj, če ta teden ne potrebujem gajbice?</summary><p>Pokličite ali pošljite SMS do dneva prej in tisti teden izpustimo. Plačate samo gajbice, ki jih dobite.</p></details>
       <details><summary>Kaj, če me ni doma?</summary><p>Dogovorimo se za mesto, kjer gajbico pustimo, ali za drugo uro. Večina jo dobi na pragu ali pri sosedu.</p></details>
@@ -489,10 +480,8 @@ const EXCL={krompir:'krompir',cebula:'čebula',korenje:'korenje',zelje:'zelje',p
 function rnd(i){const x=Math.sin(i*99.13)*10000;return x-Math.floor(x)}
 let prevCount=0;
 function drawCrate(animate){
- const s=SIZES[S.size];const g=document.getElementById('vegs');let kinds=ORDER.filter(k=>!S.no.has(EXCL[k]));if(!kinds.length)kinds=['krompir'];
- const out=[];for(let i=0;i<s.veg;i++){const k=kinds[i%kinds.length];const col=i%11,row=Math.floor(i/11);const x=62+col*27+rnd(i)*10+(row%2)*12;const y=118-row*20-rnd(i+7)*8;const r=9+rnd(i+3)*3;out.push(`<g class="veg" data-i="${i}">${SHAPES[k](x,y,r)}</g>`)}
- g.innerHTML=out.join('');
- if(animate&&window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.from(g.querySelectorAll('.veg'),{y:-60,opacity:0,duration:.6,ease:'back.out(1.4)',stagger:.025})}
+ const el=document.getElementById('crate');el.style.width=[78,90,100][S.size]+'%';
+ if(animate&&window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.fromTo(el,{y:-12,rotate:-2},{y:0,rotate:0,duration:.6,ease:'back.out(2)'})}
 }
 function update(){
  const s=SIZES[S.size];const per=S.f===1?'vsak teden':'vsakih 14 dni';
@@ -512,12 +501,12 @@ const P=[
  {id:'kro',slika:'krompir',ime:'Krompir',opis:'skopan na dan dostave',cena:.9,step:5},
  {id:'ceb',slika:'cebula',ime:'Čebula',opis:'rumena, domača',cena:1.2,step:1},
  {id:'kor',slika:'korenje',ime:'Korenje',opis:'sladko, pozno jesensko',cena:1.3,step:1},
- {id:'zel',crka:'Z',ime:'Zelje',opis:'cele glave, tudi za kisanje',cena:.8,step:2},
- {id:'pes',crka:'P',ime:'Rdeča pesa',opis:'za solato ali sok',cena:1.4,step:1},
- {id:'por',crka:'P',ime:'Por',opis:'na kos ali v šopku',cena:1.8,step:1}
+ {id:'zel',slika:'zelje',crka:'Z',ime:'Zelje',opis:'cele glave, tudi za kisanje',cena:.8,step:2},
+ {id:'pes',slika:'pesa',crka:'P',ime:'Rdeča pesa',opis:'za solato ali sok',cena:1.4,step:1},
+ {id:'por',slika:'por',crka:'P',ime:'Por',opis:'na kos ali v šopku',cena:1.8,step:1}
 ];
 const Q={};
-document.getElementById('rows').innerHTML=P.map(p=>`<li class="row" data-id="${p.id}">${p.slika?`<span class="pic"><img src="img/${p.slika}.webp" alt="" loading="lazy"></span>`:`<span class="pic txt">${p.crka}</span>`}<div><h3>${p.ime}</h3><small>${p.opis}</small></div><span class="price"><b>${eur2(p.cena)}</b> / kg</span><div class="step"><button type="button" data-d="-1" aria-label="Manj: ${p.ime}">−</button><output>0 kg</output><button type="button" data-d="1" aria-label="Več: ${p.ime}">+</button></div></li>`).join('');
+document.getElementById('rows').innerHTML=P.map(p=>`<li class="row" data-id="${p.id}">${p.slika?`<span class="pic"><img src="img/${p.slika}.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('txt');this.parentNode.textContent='${p.crka||p.ime[0]}'"></span>`:`<span class="pic txt">${p.crka}</span>`}<div><h3>${p.ime}</h3><small>${p.opis}</small></div><span class="price"><b>${eur2(p.cena)}</b> / kg</span><div class="step"><button type="button" data-d="-1" aria-label="Manj: ${p.ime}">−</button><output>0 kg</output><button type="button" data-d="1" aria-label="Več: ${p.ime}">+</button></div></li>`).join('');
 document.getElementById('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.row');const p=P.find(x=>x.id===r.dataset.id);Q[p.id]=Math.max(0,(Q[p.id]||0)+(+b.dataset.d)*p.step);r.querySelector('output').textContent=Q[p.id]+' kg';r.classList.toggle('on',Q[p.id]>0);
  const tot=P.reduce((s,x)=>s+(Q[x.id]||0)*x.cena,0);const its=P.filter(x=>Q[x.id]>0);
  document.getElementById('onceSel').innerHTML=its.length?`<b>${eur2(tot)}</b>${its.map(x=>x.ime.toLowerCase()+' '+Q[x.id]+' kg').join(', ')}`:'<b>0,00 €</b>Dodajte zelenjavo na seznamu.';
