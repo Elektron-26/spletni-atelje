@@ -228,7 +228,7 @@ footer{background:var(--temna);color:#b7c4ad;border-top:1px solid rgba(255,255,2
   .po-zeljah{flex-direction:column;align-items:flex-start}
   .urnik{grid-template-columns:auto auto}
   .znak b{font-size:1.05rem}
-  .pv{bottom:auto;top:84px;font-size:.7rem;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+  .pv{bottom:76px;font-size:.7rem;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
   .dok{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:55;align-items:center;justify-content:space-between;gap:.8rem;background:var(--temna);color:#fff;border-radius:var(--r-l);padding:.55rem .55rem .55rem 1rem;box-shadow:0 16px 40px -14px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .35s var(--ease)}
   .dok.on{transform:none}
   .dok span{font-size:.88rem;line-height:1.25}
@@ -376,7 +376,7 @@ $('mreza').innerHTML=P.map(p=>`<article class="paket${p.glavni?' glavni':''}" da
 
 function leti(img){ // povratna informacija: slika paketa odleti v kosarico
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const a=img.getBoundingClientRect(),cilj=(innerWidth<=640&&$('dok').classList.contains('on')?$('dok'):$('znacka')).getBoundingClientRect();
+ const a=img.getBoundingClientRect(),cilj=(innerWidth<=640?($('dok').classList.contains('on')?$('dok'):$('znacka')):($('skupaj').getBoundingClientRect().top>0?$('skupaj'):$('znacka'))).getBoundingClientRect();
  const c=document.createElement('img');c.src=img.src;c.className='leti';c.style.left=(a.left+a.width/2-35)+'px';c.style.top=(a.top+a.height/2-23)+'px';document.body.appendChild(c);
  const dx=cilj.left+cilj.width/2-(a.left+a.width/2),dy=cilj.top+cilj.height/2-(a.top+a.height/2);
  c.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(.8)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.25)`,opacity:.2}],{duration:650,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>c.remove();
