@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Botanik Studio · urejanje vrtov na Obali in Krasu</title>
+<meta name="description" content="Urejanje živih mej, košnja trave in vrtne gredice po vsej Obalno-kraški regiji. Pošljite sliko vrta in v enem dnevu dobite predlog in okvirno ceno.">
+<meta name="theme-color" content="#faf4e8">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* barve iz njihovega logotipa: krem podlaga + temno zelena; kamen kraških zidov kot nevtralna */
+:root{
+  --krem:#faf4e8; --krem-2:#f1e8d6; --kamen:#ddd3bf; --kamen-t:#b9ad94;
+  --zelena:#11562d; --zelena-t:#0b3d20; --list:#5f8a4a; --mlad:#e3ebd3; --oliva:#8a9a5b;
+  --crnilo:#1c2a1f; --siv1:#4d5a4f; --siv2:#7a857b;
+  --head:"Outfit",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --gut:clamp(18px,4.5vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--krem);color:var(--crnilo);font:400 clamp(1rem,.97rem + .18vw,1.08rem)/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.015em;line-height:1.05}
+h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.3rem)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:0 1.6rem;border-radius:8px;border:0;cursor:pointer;background:var(--zelena);color:var(--krem);font-weight:600;font-size:1.05rem;text-decoration:none;transition:transform .35s var(--spring),background .2s}
+.cta:hover{background:var(--zelena-t);transform:translateY(-2px)}
+.cta:active{transform:scale(.98);transition-duration:.1s}
+.cta svg{flex:none}
+.mirno{font-size:.9rem;color:var(--siv2)}
+
+/* glava */
+.vrh{display:flex;align-items:center;justify-content:space-between;height:80px}
+.znak{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--zelena)}
+.znak img{width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 1px var(--kamen)}
+.znak b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vrh .cta{min-height:44px;padding:0 1rem;font-size:.92rem}
+
+/* hero */
+.hero{padding:clamp(1.5rem,4vw,3rem) 0 clamp(3.5rem,7vw,6rem)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2.5rem,1.1rem + 4vw,4.4rem);color:var(--zelena-t)}
+.hero .pod{font-size:clamp(1.08rem,1rem + .3vw,1.22rem);color:var(--siv1);max-width:38ch;margin-top:1.3rem}
+.akcija{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
+.akcija .mirno{max-width:22ch;line-height:1.4}
+.kraji{margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--kamen);font-size:.93rem;color:var(--siv1);display:flex;gap:.6rem;align-items:flex-start}
+.kraji svg{flex:none;color:var(--list);margin-top:.15rem}
+
+/* pred / po */
+.pp{position:relative;border-radius:18px;overflow:hidden;background:var(--kamen);aspect-ratio:4/5;max-height:620px;margin:0 auto;user-select:none;touch-action:pan-y;box-shadow:0 30px 60px -40px rgba(17,86,45,.55)}
+.pp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp .pred{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.pp .rocaj{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--krem);transform:translateX(-1px);pointer-events:none}
+.pp .rocaj i{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--krem);display:grid;place-items:center;color:var(--zelena);box-shadow:0 6px 18px -6px rgba(0,0,0,.35)}
+.pp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.pp .oz{position:absolute;bottom:14px;padding:.3rem .7rem;border-radius:6px;background:rgba(28,42,31,.72);color:var(--krem);font-size:.82rem;font-weight:600;pointer-events:none}
+.pp .oz.l{left:14px}.pp .oz.d{right:14px}
+.pp-nav{font-size:.86rem;color:var(--siv2);margin-top:.7rem;text-align:center}
+
+/* nasa dela */
+.dela{padding:0 0 clamp(4rem,8vw,7rem)}
+.dela h2{margin-bottom:1.8rem}
+.gal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto;gap:14px}
+.gal figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--kamen)}
+.gal .g1{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.gal .g1 img{aspect-ratio:auto}
+.gal figcaption{position:absolute;left:12px;bottom:12px;padding:.3rem .7rem;border-radius:6px;background:rgba(28,42,31,.72);color:var(--krem);font-size:.85rem;font-weight:600}
+.vec{margin-top:1rem;font-size:.95rem}
+.vec a{color:var(--zelena);font-weight:600}
+@media (max-width:600px){.gal{grid-template-columns:1fr}.gal .g1{grid-row:auto}.gal .g1 img{aspect-ratio:4/5}}
+
+/* storitve kot koledar vrta */
+.stor{background:var(--krem-2);padding:clamp(4rem,8vw,7rem) 0}
+.stor .uvod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:end;margin-bottom:2.6rem}
+.stor .uvod p{color:var(--siv1);max-width:44ch}
+.kol{background:var(--krem);border:1px solid var(--kamen);border-radius:16px;overflow:hidden}
+.kol-row{display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(0,2.4fr);border-top:1px solid var(--kamen)}
+.kol-row:first-child{border-top:0}
+.kol-ime{padding:1.3rem 1.4rem}
+.kol-ime h3{font-size:1.35rem;color:var(--zelena-t)}
+.kol-ime p{font-size:.93rem;color:var(--siv1);margin-top:.3rem}
+.mes{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;padding:0 1.2rem 0 0;gap:3px}
+.mes span{height:30px;border-radius:5px;background:var(--krem-2)}
+.mes span.on{background:var(--list)}
+.mes span.vrh{background:var(--zelena)}
+.kol-glava{display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(0,2.4fr);background:var(--krem-2);font-size:.78rem;color:var(--siv2);font-weight:600}
+.kol-glava .mes span{height:auto;background:none;text-align:center;padding:.6rem 0}
+.kol-glava .mes span.zdaj{color:var(--zelena)}
+.legenda{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1rem;font-size:.86rem;color:var(--siv1)}
+.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:.4rem}
+.zima{margin-top:2rem;display:flex;gap:1rem;align-items:flex-start;padding:1.2rem 1.3rem;border-radius:12px;background:var(--mlad);color:var(--zelena-t);max-width:720px}
+.zima b{font-family:var(--head);font-weight:600;font-size:1.15rem;display:block;margin-bottom:.15rem}
+.zima p{font-size:.95rem;color:var(--siv1)}
+.zima svg{flex:none;margin-top:.2rem}
+
+/* kako */
+.kako{padding:clamp(4rem,8vw,7rem) 0}
+.kako-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem)}
+.pot{list-style:none;counter-reset:k}
+.pot li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--kamen)}
+.pot li:last-child{border-bottom:1px solid var(--kamen)}
+.pot li::before{counter-increment:k;content:counter(k);font-family:var(--head);font-weight:600;font-size:2.4rem;line-height:.9;color:var(--list)}
+.pot h3{font-family:var(--body);font-weight:600;font-size:1.1rem;letter-spacing:0;line-height:1.3}
+.pot p{color:var(--siv1);margin-top:.2rem}
+
+/* povprasevanje */
+.pov{background:var(--zelena-t);color:var(--krem);padding:clamp(4rem,8vw,7rem) 0}
+.pov-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem)}
+.pov h2{color:var(--krem)}
+.pov .uvod p{color:#c9d6c3;margin-top:1rem;max-width:34ch}
+.kontakt{margin-top:2rem;display:grid;gap:.35rem;font-size:.97rem}
+.kontakt a{color:var(--krem);text-decoration:none;border-bottom:1px solid rgba(250,244,232,.35);justify-self:start}
+form{background:var(--krem);color:var(--crnilo);border-radius:16px;padding:clamp(1.3rem,3vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem}
+.f{display:flex;flex-direction:column;gap:.35rem}
+.f.cela{grid-column:1/-1}
+.f label,.f .lab{font-size:.86rem;font-weight:600;color:var(--siv1)}
+.f label small{font-weight:400;color:var(--siv2)}
+.f input,.f select,.f textarea{background:#fff;border:1.5px solid var(--kamen);border-radius:8px;padding:.75rem .9rem;outline:none;transition:border-color .15s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--list)}
+.f textarea{min-height:4.6rem;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{border:1.5px solid var(--kamen);background:#fff;border-radius:9999px;padding:.5rem .95rem;cursor:pointer;font-size:.93rem;transition:all .2s}
+.chip[aria-pressed="true"]{background:var(--mlad);border-color:var(--list);color:var(--zelena-t)}
+.slika{position:relative;border:1.5px dashed var(--kamen-t);border-radius:10px;background:#fff;padding:1.1rem;display:flex;gap:1rem;align-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.slika:hover{border-color:var(--list);background:#fbfdf8}
+.slika input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.slika svg{flex:none;color:var(--list)}
+.slika b{display:block;font-weight:600}
+.slika span{font-size:.88rem;color:var(--siv2)}
+.slika .pv-img{width:64px;height:64px;border-radius:8px;object-fit:cover;display:none}
+.slika.ima .pv-img{display:block}
+.slika.ima svg{display:none}
+.oddaj{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
+.ok{grid-column:1/-1;display:none;border-radius:8px;padding:1rem 1.1rem;background:var(--mlad);color:var(--zelena-t);font-weight:600}
+
+/* vprasanja */
+.faq{padding:clamp(4rem,8vw,7rem) 0}
+.faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem)}
+details{border-top:1px solid var(--kamen);padding:1.15rem 0}
+details:last-child{border-bottom:1px solid var(--kamen)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--head);font-size:1.5rem;line-height:1;color:var(--list);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--siv1);margin-top:.55rem;max-width:56ch}
+
+footer{border-top:1px solid var(--kamen);padding:2.2rem 0 6.5rem;font-size:.92rem;color:var(--siv1)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
+.pv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;background:var(--crnilo);color:var(--krem);font-size:.76rem;padding:.45rem .9rem;border-radius:6px;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.pv a{color:#cfe0b8}
+.dok{display:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .pod,.akcija,.kraji{animation:dvig .7s var(--ease) both}
+  .hero .pod{animation-delay:.08s}.akcija{animation-delay:.16s}.kraji{animation-delay:.24s}
+  .pp{animation:dvig .9s var(--ease) .1s both}
+}
+@keyframes dvig{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:920px){
+  .hero-g,.stor .uvod,.kako-g,.pov-g,.faq-g{grid-template-columns:1fr}
+  .kol-row,.kol-glava{grid-template-columns:1fr}
+  .kol-glava .ime-pr{display:none}
+  .kol-ime{padding-bottom:.6rem}
+  .mes{padding:0 1.4rem 1.3rem}
+  .kol-glava .mes{padding:0 1.4rem}
+}
+@media (max-width:600px){
+  form{grid-template-columns:1fr}
+  .vrh .cta{display:none}
+  .mes span{height:24px}
+  .kol-glava .mes span{font-size:.62rem}
+  .pv{bottom:76px;font-size:.7rem;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+  .dok{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:55;transform:translateY(140%);transition:transform .35s var(--ease)}
+  .dok.on{transform:none}
+  .dok .cta{width:100%;box-shadow:0 16px 40px -14px rgba(0,0,0,.5)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="w vrh">
+  <a class="znak" href="#" aria-label="Botanik Studio">
+    <img src="img/logo.webp" alt="" width="60" height="60"><b>Botanik Studio</b>
+  </a>
+  <a class="cta" href="#povprasevanje">Pošlji sliko vrta</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w hero-g">
+    <div>
+      <h1>Urejanje vrtov od Obale do Krasa.</h1>
+      <p class="pod">Žive meje, košnja trave in vrtne gredice. Pošljite nam sliko vrta in v enem dnevu dobite predlog in okvirno ceno.</p>
+      <div class="akcija">
+        <a class="cta" href="#povprasevanje">Pošlji sliko vrta
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"/></svg></a>
+        <span class="mirno">Brez obveznosti. Ogled na vrtu se dogovorimo po telefonu.</span>
+      </div>
+      <p class="kraji"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>Koper, Izola, Piran, Ankaran, Sežana, Divača, Komen, Hrpelje-Kozina in vsi kraji vmes.</p>
+    </div>
+
+    <div>
+      <div class="pp" id="pp" style="--x:50%">
+        <img src="img/po.webp" alt="Očiščen kamniti zid po urejanju" width="800" height="1000">
+        <img class="pred" src="img/pred.webp" alt="Zaraščen kamniti zid pred urejanjem" width="800" height="1000">
+        <span class="oz l">Prej</span><span class="oz d">Potem</span>
+        <div class="rocaj"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+        <input type="range" min="0" max="100" value="50" id="ppIn" aria-label="Primerjava zidu prej in potem">
+      </div>
+      <p class="pp-nav">Zaraščen kamniti zid, ki smo ga očistili. Povlecite in primerjajte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dela" id="dela">
+  <div class="w">
+    <h2>Naša dela</h2>
+    <div class="gal">
+      <figure class="g1"><img src="img/meja.webp" alt="Obrezana živa meja" loading="lazy" width="640" height="800"><figcaption>Živa meja po obrezovanju</figcaption></figure>
+      <figure><img src="img/zid.webp" alt="Nove gredice ob kamnitih zidovih" loading="lazy" width="810" height="540"><figcaption>Nove gredice ob kamnitih zidovih</figcaption></figure>
+      <figure><img src="img/vrt.webp" alt="Vrt z zelenjavo in sadnim drevjem" loading="lazy" width="830" height="436"><figcaption>Vrt z zelenjavo in sadnim drevjem</figcaption></figure>
+    </div>
+    <p class="vec"><a href="https://www.instagram.com/botanik_studio_/" target="_blank" rel="noopener">Več del na Instagramu</a></p>
+  </div>
+</section>
+
+<section class="stor" id="storitve">
+  <div class="w">
+    <div class="uvod">
+      <h2>Kdaj vaš vrt potrebuje kaj</h2>
+      <p>Na Obali in Krasu vrt raste skoraj vse leto. Tako približno izgleda leto pri nas. Lahko nas pokličete enkrat ali pa vrt prevzamemo za celo sezono.</p>
+    </div>
+    <div class="kol" role="table" aria-label="Koledar storitev po mesecih">
+      <div class="kol-glava" role="row"><span class="ime-pr"></span><div class="mes" id="mesGlava"></div></div>
+      <div class="kol-row" role="row">
+        <div class="kol-ime"><h3>Urejanje živih mej</h3><p>Obrezovanje lovorja, pušpana, ligustra in oljčnih mej. Odvoz vej po dogovoru.</p></div>
+        <div class="mes" data-on="2,3,4,5,8,9,10" data-vrh="4,5,9"></div>
+      </div>
+      <div class="kol-row" role="row">
+        <div class="kol-ime"><h3>Košnja trave</h3><p>Enkratna ali redna košnja, tudi za vikende in hiše, kjer vas ni doma.</p></div>
+        <div class="mes" data-on="3,4,5,6,7,8,9,10,11" data-vrh="4,5,6,9,10"></div>
+      </div>
+      <div class="kol-row" role="row">
+        <div class="kol-ime"><h3>Urejanje vrtnih gredic</h3><p>Prekopavanje, nove gredice, sajenje in priprava vrta za zelenjavo.</p></div>
+        <div class="mes" data-on="2,3,4,5,9,10,11" data-vrh="3,4,10"></div>
+      </div>
+    </div>
+    <div class="legenda"><span><i style="background:var(--zelena)"></i>največ dela</span><span><i style="background:var(--list)"></i>delamo</span></div>
+    <div class="zima">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><b>Termini za pomlad se zapolnijo pozimi</b><p>Večja dela začnemo marca. Če nam vrt pokažete že zdaj, vam termin rezerviramo, preden se začne gneča.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="kako" id="kako">
+  <div class="w kako-g">
+    <h2>Tako poteka</h2>
+    <ol class="pot">
+      <li><div><h3>Pošljete sliko vrta</h3><p>Fotografija s telefona je dovolj. Napišite, kaj bi radi in kje je vrt.</p></div></li>
+      <li><div><h3>V enem dnevu dobite predlog</h3><p>Povemo, kaj bi naredili, koliko časa vzame in okvirno ceno. Za večje vrtove pridemo na ogled.</p></div></li>
+      <li><div><h3>Dogovorimo termin in pridemo</h3><p>Delo opravimo in za sabo pospravimo. Če želite, vrt prevzamemo za vso sezono.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pov" id="povprasevanje">
+  <div class="w pov-g">
+    <div class="uvod">
+      <h2>Pokažite nam svoj vrt</h2>
+      <p>Izpolnite obrazec in priložite sliko. Odgovorimo v enem dnevu.</p>
+      <div class="kontakt">
+        <a href="mailto:rozy.mrak@gmail.com">rozy.mrak@gmail.com</a>
+        <a href="https://www.instagram.com/botanik_studio_/" target="_blank" rel="noopener">Instagram @botanik_studio_</a>
+      </div>
+    </div>
+    <form id="obrazec">
+      <div class="f cela"><span class="lab">Kaj potrebujete?</span>
+        <div class="chips" id="chips">
+          <button type="button" class="chip" aria-pressed="false">Žive meje</button>
+          <button type="button" class="chip" aria-pressed="false">Košnja trave</button>
+          <button type="button" class="chip" aria-pressed="false">Vrtne gredice</button>
+          <button type="button" class="chip" aria-pressed="false">Redno vzdrževanje</button>
+          <button type="button" class="chip" aria-pressed="false">Nekaj drugega</button>
+        </div>
+      </div>
+      <div class="f cela">
+        <label class="slika" id="slika"><input type="file" accept="image/*" id="foto"><img class="pv-img" id="fotoPv" alt=""><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.8"/></svg><div><b id="fotoNaslov">Dodajte sliko vrta</b><span id="fotoOpis">S telefona ali računalnika. Ni obvezno, a nam zelo pomaga.</span></div></label>
+      </div>
+      <div class="f"><label for="ime">Ime in priimek</label><input id="ime" required autocomplete="name"></div>
+      <div class="f"><label for="tel">Telefon</label><input id="tel" type="tel" required autocomplete="tel"></div>
+      <div class="f"><label for="kraj">Kraj</label><input id="kraj" required placeholder="npr. Izola" autocomplete="address-level2"></div>
+      <div class="f"><label for="vel">Velikost vrta <small>približno</small></label><select id="vel"><option>do 200 m²</option><option>200 do 500 m²</option><option>500 do 1000 m²</option><option>več kot 1000 m²</option><option>ne vem</option></select></div>
+      <div class="f cela"><label for="op">Kaj bi radi? <small>ni obvezno</small></label><textarea id="op" placeholder="npr. lovorjeva meja ob ograji, okrog 20 m, visoka 2 m"></textarea></div>
+      <div class="oddaj"><button class="cta" type="submit">Pošlji povpraševanje</button><span class="mirno">Odgovorimo v enem dnevu.</span></div>
+      <p class="ok" id="ok">Hvala! Na pravi strani bi povpraševanje skupaj s sliko prišlo naravnost na vaš e-naslov.</p>
+    </form>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="w faq-g">
+    <h2>Vprašanja</h2>
+    <div>
+      <details><summary>Ali pridete tudi na Kras?</summary><p>Da. Delamo po vsej Obalno-kraški regiji, od Ankarana in Pirana do Sežane, Divače in Komna.</p></details>
+      <details><summary>Ali odpeljete tudi odrezane veje in travo?</summary><p>Lahko. Povejte v povpraševanju, pa to upoštevamo v ceni.</p></details>
+      <details><summary>Me ni doma, ker je to vikend. Je to težava?</summary><p>Ne. Dogovorimo se po telefonu, po delu pa vam pošljemo fotografije urejenega vrta.</p></details>
+      <details><summary>Ali lahko vrt prevzamete za celo sezono?</summary><p>Da. Dogovorimo se, kako pogosto pridemo kosit in obrezovat, pa vam ni treba več misliti na vrt.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w ft">
+    <span>Botanik Studio · urejanje vrtov, Obalno-kraška regija</span>
+    <a href="https://www.instagram.com/botanik_studio_/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="dok" id="dok"><a class="cta" href="#povprasevanje">Pošlji sliko vrta</a></div>
+<div class="pv">Predogled, pripravil <a href="https://spletniatelje.si">Spletni Atelje</a>.</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// pred/po
+const pp=$('pp'),pin=$('ppIn');
+pin.addEventListener('input',()=>pp.style.setProperty('--x',pin.value+'%'));
+// koledar
+const M=['jan','feb','mar','apr','maj','jun','jul','avg','sep','okt','nov','dec'],now=new Date().getMonth();
+$('mesGlava').innerHTML=M.map((m,i)=>`<span class="${i===now?'zdaj':''}">${m}</span>`).join('');
+document.querySelectorAll('.kol-row .mes').forEach(r=>{const on=r.dataset.on.split(',').map(Number),v=r.dataset.vrh.split(',').map(Number);r.innerHTML=M.map((m,i)=>`<span class="${v.includes(i)?'vrh':on.includes(i)?'on':''}" title="${m}"></span>`).join('')});
+// obrazec
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+$('foto').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('fotoPv').src=URL.createObjectURL(f);$('slika').classList.add('ima');$('fotoNaslov').textContent='Slika je dodana';$('fotoOpis').textContent=f.name});
+$('obrazec').addEventListener('submit',e=>{e.preventDefault();$('ok').style.display='block';$('ok').scrollIntoView({behavior:'smooth',block:'nearest'})});
+// mobilni gumb
+addEventListener('scroll',()=>{const h=document.querySelector('.hero').getBoundingClientRect().bottom,p=$('povprasevanje').getBoundingClientRect().top;$('dok').classList.toggle('on',h<0&&p>innerHeight*.8)},{passive:true});
+</script>
+</body>
+</html>
