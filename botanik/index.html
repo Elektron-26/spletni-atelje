@@ -154,6 +154,8 @@ details p{color:var(--siv1);margin-top:.55rem;max-width:56ch}
 
 footer{border-top:1px solid var(--kamen);padding:2.2rem 0 6.5rem;font-size:.92rem;color:var(--siv1)}
 .ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
+.pvtop{background:var(--zelena-t);color:var(--krem);text-align:center;font-size:.82rem;padding:.55rem var(--gut);line-height:1.4}
+.pvtop a{color:#cfe0b8}
 .pv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;background:var(--crnilo);color:var(--krem);font-size:.76rem;padding:.45rem .9rem;border-radius:6px;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
 .pv a{color:#cfe0b8}
 .dok{display:none}
@@ -186,6 +188,7 @@ footer{border-top:1px solid var(--kamen);padding:2.2rem 0 6.5rem;font-size:.92re
 </style>
 </head>
 <body>
+<div class="pvtop">Predogled strani za Botanik Studio, pripravil <a href="https://spletniatelje.si">Spletni Atelje</a>. Besedila, fotografije in barve lahko še spremenimo.</div>
 
 <header class="w vrh">
   <a class="znak" href="#" aria-label="Botanik Studio">
@@ -328,7 +331,6 @@ footer{border-top:1px solid var(--kamen);padding:2.2rem 0 6.5rem;font-size:.92re
 </footer>
 
 <div class="dok" id="dok"><a class="cta" href="#povprasevanje">Pošlji sliko vrta</a></div>
-<div class="pv">Predogled, pripravil <a href="https://spletniatelje.si">Spletni Atelje</a>.</div>
 
 <script>
 const $=id=>document.getElementById(id);
